@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5 MB
+// Vercel rejects request bodies over ~4.5 MB before this route runs.
+const MAX_FILE_SIZE = 4 * 1024 * 1024; // 4 MB
 const ALLOWED_EXTENSIONS = [".pdf", ".doc", ".docx"];
 
 export async function POST(request: Request) {
@@ -39,7 +40,7 @@ export async function POST(request: Request) {
 
     if (resume.size > MAX_FILE_SIZE) {
       return NextResponse.json(
-        { ok: false, error: "Resume file must be under 5MB." },
+        { ok: false, error: "Resume file must be under 4 MB." },
         { status: 400 },
       );
     }
@@ -67,7 +68,16 @@ export async function POST(request: Request) {
     const to = rawTo.includes(",") ? rawTo.split(",").map((s) => s.trim()) : rawTo;
     const from = process.env.RESEND_FROM || "Alexons <onboarding@resend.dev>";
 
-    if (apiKey) {
+    if (!apiKey) {
+      console.warn("[alexons/careers] RESEND_API_KEY not set — application not sent");
+      const displayEmail = Array.isArray(to) ? to[0] : to;
+      return NextResponse.json(
+        { ok: false, error: "Applications aren't being delivered yet. Please email your resume to " + displayEmail },
+        { status: 503 },
+      );
+    }
+
+    {
       try {
         const { Resend } = await import("resend");
         const resend = new Resend(apiKey);
@@ -90,9 +100,17 @@ export async function POST(request: Request) {
 
         if (error) {
           console.error("[alexons/careers] resend error", error);
+          return NextResponse.json(
+            { ok: false, error: "Couldn't send your application right now. Please try again shortly." },
+            { status: 502 },
+          );
         }
       } catch (sendErr) {
         console.error("[alexons/careers] resend dispatch error", sendErr);
+        return NextResponse.json(
+          { ok: false, error: "Couldn't send your application right now. Please try again shortly." },
+          { status: 502 },
+        );
       }
     }
 

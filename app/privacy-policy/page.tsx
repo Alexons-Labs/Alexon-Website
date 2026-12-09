@@ -6,6 +6,9 @@ import { EMAIL } from "@/lib/nav";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description: "Privacy policy regarding user data, inquiries, and communication at Alexons.",
+  alternates: {
+    canonical: "/privacy-policy",
+  },
 };
 
 export default function PrivacyPolicyPage() {
@@ -28,8 +31,8 @@ export default function PrivacyPolicyPage() {
               <h2 className="display text-2xl md:text-3xl">1. Information We Collect</h2>
               <p className="mt-4 leading-relaxed">
                 We collect personal information that you voluntarily provide when submitting a project brief,
-                contact inquiry, or career application. This may include your name, email address, phone number,
-                company details, project specifications, and resume attachments.
+                contact inquiry, or career application. This may include your name, email address, the project details you
+                choose to share, and resume attachments.
               </p>
             </div>
 
@@ -45,8 +48,8 @@ export default function PrivacyPolicyPage() {
             <div>
               <h2 className="display text-2xl md:text-3xl">3. Data Security &amp; Retention</h2>
               <p className="mt-4 leading-relaxed">
-                We implement industry-standard encryption, serverless protection, and strict access controls
-                to ensure your information remains secure. Information is retained only as long as necessary
+                Submissions are sent over an encrypted (HTTPS) connection and delivered to the Alexons team
+                through a reputable email provider. Access is limited to the people who need it to respond. Information is retained only as long as necessary
                 to fulfill project consultations or recruitment assessments.
               </p>
             </div>

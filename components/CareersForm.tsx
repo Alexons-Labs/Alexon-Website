@@ -30,8 +30,8 @@ export default function CareersForm() {
     }
     if (!resume) {
       next.resume = "Attach your resume so we can review it.";
-    } else if (resume.size > 5 * 1024 * 1024) {
-      next.resume = "Please keep the file under 5MB.";
+    } else if (resume.size > 4 * 1024 * 1024) {
+      next.resume = "Please keep the file under 4 MB.";
     } else if (!/\.(pdf|doc|docx)$/i.test(resume.name)) {
       next.resume = "PDF, DOC or DOCX only.";
     }
@@ -60,8 +60,11 @@ export default function CareersForm() {
         method: "POST",
         body: formData,
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
 
+      if (res.status === 413) {
+        throw new Error("That file is too large to upload. Please keep it under 4 MB.");
+      }
       if (!res.ok || !data.ok) {
         throw new Error(data.error ?? "Failed to submit application.");
       }
@@ -160,7 +163,7 @@ export default function CareersForm() {
               </span>
             )}
           </div>
-          <p className="mt-2 text-xs text-mid">PDF, DOC, or DOCX up to 5 MB</p>
+          <p className="mt-2 text-xs text-mid">PDF, DOC, or DOCX up to 4 MB</p>
           {errors.resume && <p className="mt-2 text-sm text-ink">{errors.resume}</p>}
         </div>
 

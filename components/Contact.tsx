@@ -11,7 +11,8 @@ const FIELDS = [
   { name: "brief", label: "What are you building?", type: "text", autoComplete: "off" },
 ] as const;
 
-export default function Contact() {
+export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
+  const Heading = headingLevel;
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
 
@@ -29,7 +30,7 @@ export default function Contact() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
 
       if (!res.ok || !data.ok) throw new Error(data.error ?? "Something went wrong.");
 
@@ -50,14 +51,14 @@ export default function Contact() {
         <div className="lg:col-span-5">
           <p className="eyebrow reveal text-mid">Contact</p>
 
-          <h2 className="display display-lg mt-8">
+          <Heading className="display display-lg mt-8">
             <span className="reveal-line">
               <span>Have An Idea?</span>
             </span>
             <span className="reveal-line" style={{ "--reveal-delay": "110ms" } as React.CSSProperties}>
               <span>Let&rsquo;s Build It.</span>
             </span>
-          </h2>
+          </Heading>
 
           <div className="reveal mt-10 space-y-4 sm:mt-14" style={{ "--reveal-delay": "260ms" } as React.CSSProperties}>
             <div>

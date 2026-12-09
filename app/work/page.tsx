@@ -18,7 +18,7 @@ export default function WorkPage() {
         eyebrow="Work"
         title={<>Things We&rsquo;ve Built.</>}
         lede="Selected client platforms, commercial web applications, and in-house technology products engineered by Alexons."
-        status="6 Active Projects &amp; Deployments"
+        status="6 Active Projects & Deployments"
         image={{
           src: "/images/work_hero.jpg",
           alt: "Alexons Digital Products & Software Engineering Laboratory",

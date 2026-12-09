@@ -66,7 +66,7 @@ export default function CareersIndex() {
         <div className="shell">
           <div className="flex flex-wrap items-baseline justify-between gap-6">
             <p className="eyebrow reveal text-mid">Open Roles</p>
-            <p className="eyebrow reveal text-mid">Applications via email</p>
+            <p className="eyebrow reveal text-mid">Apply below or by email</p>
           </div>
 
           <ul className="mt-14 md:mt-20">

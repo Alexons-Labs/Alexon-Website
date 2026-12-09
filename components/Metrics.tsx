@@ -1,7 +1,7 @@
 const METRICS = [
-  { value: "05+", label: "Specialized Capabilities", detail: "AI, Platforms, Automation, Media, FinTech" },
-  { value: "10+", label: "Shipped Projects & Pilots", detail: "Turning ambitious ideas into functioning software" },
-  { value: "100%", label: "Code & Craft Quality", detail: "Zero shortcuts, rigorous testing & engineering standards" },
+  { value: "05", label: "Core Capabilities", detail: "AI, Software, Automation, Experimentation, Video" },
+  { value: "06", label: "Projects & Products", detail: "Client platforms and in-house products, from pilot to production" },
+  { value: "03", label: "Client Platforms", detail: "Built for businesses across food, hospitality and technology" },
 ] as const;
 
 export default function Metrics() {

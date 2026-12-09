@@ -6,6 +6,9 @@ import { EMAIL } from "@/lib/nav";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
   description: "Terms & Conditions governing the use of Alexons services and website.",
+  alternates: {
+    canonical: "/terms-and-conditions",
+  },
 };
 
 export default function TermsPage() {
@@ -27,7 +30,7 @@ export default function TermsPage() {
             <div>
               <h2 className="display text-2xl md:text-3xl">1. Acceptance of Terms</h2>
               <p className="mt-4 leading-relaxed">
-                By accessing or using the Alexons website (alexons.com / alexon.in) and associated digital
+                By accessing or using the Alexons website (alexon.in) and associated digital
                 platforms, products, or services, you agree to comply with and be bound by these Terms
                 and Conditions. If you do not agree to these terms, please discontinue use immediately.
               </p>
