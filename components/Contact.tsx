@@ -56,7 +56,7 @@ export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" |
               <span>Have An Idea?</span>
             </span>
             <span className="reveal-line" style={{ "--reveal-delay": "110ms" } as React.CSSProperties}>
-              <span>Let&rsquo;s Build It.</span>
+              <span className="text-accent">Let&rsquo;s Build It.</span>
             </span>
           </Heading>
 
@@ -107,7 +107,7 @@ export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" |
                 type={field.type}
                 required
                 autoComplete={field.autoComplete}
-                className="mt-4 w-full border-b border-line bg-transparent pb-3 text-left text-lg outline-none transition-colors duration-500 focus:border-ink"
+                className="mt-4 w-full border-b border-line bg-transparent pb-3 text-left text-lg outline-none transition-colors duration-500 focus:border-accent"
               />
             </p>
           ))}

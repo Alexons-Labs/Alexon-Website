@@ -209,14 +209,14 @@ export default function WorkIndex() {
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-mono tracking-wide ${
                         item.status === "Live Production"
-                          ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-400 font-medium"
+                          ? "border border-accent/30 bg-accent/10 text-ink font-medium"
                           : "border border-line bg-off text-mid"
                       }`}
                     >
                       <span
                         className={`h-1.5 w-1.5 rounded-full ${
                           item.status === "Live Production"
-                            ? "bg-emerald-500 animate-pulse"
+                            ? "bg-accent animate-pulse"
                             : "bg-mid/50"
                         }`}
                       />
@@ -355,7 +355,7 @@ export default function WorkIndex() {
             >
               <div className="flex items-center justify-between border-b border-line px-5 py-3.5">
                 <div className="flex items-center gap-3">
-                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent animate-pulse" />
                   <span className="font-mono text-xs uppercase tracking-wider text-ink font-semibold">
                     {activeVideo.title} &mdash; Walkthrough
                   </span>

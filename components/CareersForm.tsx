@@ -112,7 +112,7 @@ export default function CareersForm() {
 
         <div className="md:col-span-6">
           <label htmlFor="careers-name" className="eyebrow block text-mid">
-            Name <span className="text-ink">*</span>
+            Name <span className="text-accent">*</span>
           </label>
           <input
             id="careers-name"
@@ -120,7 +120,7 @@ export default function CareersForm() {
             placeholder="Your name"
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="mt-3 w-full border-b border-line bg-transparent pb-3 text-lg text-dark outline-none transition-colors duration-300 focus:border-ink"
+            className="mt-3 w-full border-b border-line bg-transparent pb-3 text-lg text-dark outline-none transition-colors duration-300 focus:border-accent"
             autoComplete="name"
           />
           {errors.name && <p className="mt-2 text-sm text-ink">{errors.name}</p>}
@@ -128,7 +128,7 @@ export default function CareersForm() {
 
         <div className="md:col-span-6">
           <label htmlFor="careers-email" className="eyebrow block text-mid">
-            Email <span className="text-ink">*</span>
+            Email <span className="text-accent">*</span>
           </label>
           <input
             id="careers-email"
@@ -136,7 +136,7 @@ export default function CareersForm() {
             placeholder="you@example.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="mt-3 w-full border-b border-line bg-transparent pb-3 text-lg text-dark outline-none transition-colors duration-300 focus:border-ink"
+            className="mt-3 w-full border-b border-line bg-transparent pb-3 text-lg text-dark outline-none transition-colors duration-300 focus:border-accent"
             autoComplete="email"
           />
           {errors.email && <p className="mt-2 text-sm text-ink">{errors.email}</p>}
@@ -144,7 +144,7 @@ export default function CareersForm() {
 
         <div className="md:col-span-12">
           <label htmlFor="careers-resume" className="eyebrow block text-mid">
-            Resume <span className="text-ink">*</span>
+            Resume <span className="text-accent">*</span>
           </label>
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <input
@@ -155,7 +155,7 @@ export default function CareersForm() {
                 const file = e.target.files?.[0] ?? null;
                 setResume(file);
               }}
-              className="block text-sm text-dark file:mr-4 file:cursor-pointer file:rounded-full file:border file:border-line file:bg-ink file:px-5 file:py-2.5 file:font-sans file:text-xs file:font-medium file:uppercase file:tracking-wider file:text-paper file:transition-colors file:hover:bg-transparent file:hover:text-ink"
+              className="block text-sm text-dark file:mr-4 file:cursor-pointer file:rounded-full file:border file:border-accent file:bg-accent file:px-5 file:py-2.5 file:font-sans file:text-xs file:font-medium file:uppercase file:tracking-wider file:text-paper file:transition-colors file:hover:bg-transparent file:hover:text-ink"
             />
             {resume && (
               <span className="eyebrow text-sm text-dark">

@@ -15,7 +15,7 @@ export default function Execution() {
             <span>Need</span>
           </span>
           <span className="reveal-line" style={{ "--reveal-delay": "220ms" } as React.CSSProperties}>
-            <span>Execution.</span>
+            <span className="text-accent">Execution.</span>
           </span>
         </h2>
 
@@ -32,7 +32,7 @@ export default function Execution() {
           {lane.map((term, i) => (
             <span key={i} className="display flex items-center text-2xl whitespace-nowrap md:text-4xl">
               {term}
-              <span className="mx-8 text-white/35 md:mx-12">&#215;</span>
+              <span className="mx-8 text-accent md:mx-12">&#215;</span>
             </span>
           ))}
         </div>

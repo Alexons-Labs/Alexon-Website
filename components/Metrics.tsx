@@ -14,7 +14,7 @@ export default function Metrics() {
             className="reveal"
             style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
           >
-            <p className="numeral text-6xl md:text-7xl">{m.value}</p>
+            <p className="numeral text-6xl text-accent md:text-7xl">{m.value}</p>
             <p className="eyebrow mt-4 text-ink">{m.label}</p>
             <p className="mt-2 text-sm text-mid">{m.detail}</p>
           </div>

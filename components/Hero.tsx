@@ -21,7 +21,7 @@ export default function Hero() {
           >
             We Build
             <br />
-            What&rsquo;s Next.
+            <span className="text-accent">What&rsquo;s Next.</span>
           </h1>
 
           <p
