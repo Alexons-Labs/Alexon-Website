@@ -23,6 +23,7 @@ const DONE_AT = 2050;
 
 export default function Preloader() {
   const [phase, setPhase] = useState<"cover" | "lifting" | "gone">("cover");
+  const [count, setCount] = useState(0);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -47,6 +48,17 @@ export default function Preloader() {
     }
 
     document.body.classList.add("no-scroll");
+
+    // 000 → 100 across the draw, easing out so it lands as the mark completes.
+    const started = performance.now();
+    let frame = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - started) / (LIFT_AT - 150));
+      setCount(Math.round((1 - Math.pow(1 - t, 3)) * 100));
+      if (t < 1) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+
     const lift = window.setTimeout(() => setPhase("lifting"), LIFT_AT);
     const finish = window.setTimeout(() => {
       setPhase("gone");
@@ -55,6 +67,7 @@ export default function Preloader() {
     }, DONE_AT);
 
     return () => {
+      cancelAnimationFrame(frame);
       window.clearTimeout(lift);
       window.clearTimeout(finish);
       document.body.classList.remove("no-scroll");
@@ -75,6 +88,13 @@ export default function Preloader() {
         id="intro"
         className="w-[38vw] max-w-[300px] min-w-[150px] text-paper"
       />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6 text-paper md:p-10">
+        <span className="eyebrow text-white/60">Alexons &middot; Technology &times; Innovation</span>
+        <span className="numeral text-5xl leading-none md:text-7xl">
+          {String(count).padStart(3, "0")}
+          <span className="text-accent">%</span>
+        </span>
+      </div>
     </div>
   );
 }

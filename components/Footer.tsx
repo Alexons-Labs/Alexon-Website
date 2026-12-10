@@ -1,11 +1,23 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import Logo3D from "./three/Logo3D";
+import FooterWordmark from "./FooterWordmark";
 import { EMAIL, EMAIL_SECONDARY, NAV_LINKS, PHONE, PHONE_DISPLAY, SOCIALS } from "@/lib/nav";
 
 export default function Footer() {
   return (
     <footer data-theme="dark" className="on-dark relative overflow-hidden bg-ink text-paper">
-      <div className="shell relative z-10 pt-20 pb-14 md:pt-28">
+      {/* 3D mark, with the flat logo underneath as its fallback */}
+      <div className="relative h-[18rem] border-b border-white/10 md:h-[26rem]">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <Logo className="h-[60%] w-auto text-white/[0.08]" title="" />
+        </div>
+        <div className="absolute inset-0">
+          <Logo3D />
+        </div>
+      </div>
+
+      <div className="shell relative z-10 pt-16 pb-14 md:pt-20">
         <div className="grid gap-y-14 md:grid-cols-12 md:gap-x-10">
           <div className="md:col-span-5">
             <Link href="/#top" className="inline-flex items-center gap-3">
@@ -120,14 +132,8 @@ export default function Footer() {
             </span>
           </a>
         </div>
-      </div>
 
-      {/* Full watermark logo — clearly visible and fully framed without cutoff */}
-      <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
-        <Logo
-          className="h-[82%] max-h-[480px] w-auto text-white/[0.11] transition-opacity duration-500 md:h-[90%]"
-          title=""
-        />
+        <FooterWordmark />
       </div>
     </footer>
   );

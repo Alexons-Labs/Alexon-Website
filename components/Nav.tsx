@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
+import { SoundToggle } from "./Sound";
 import { NAV_LINKS } from "@/lib/nav";
 
 type Mode = "top" | "light" | "dark";
@@ -98,10 +99,15 @@ export default function Nav() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6">
+            <SoundToggle />
             <Link
               href="/contact"
-              className="eyebrow link-sweep group hidden items-center gap-2 sm:inline-flex"
+              className={`eyebrow group hidden items-center gap-2 rounded-full px-5 py-3 transition-colors duration-300 sm:inline-flex ${
+                inverted
+                  ? "bg-paper text-ink hover:bg-accent hover:text-paper"
+                  : "bg-ink text-paper hover:bg-accent"
+              }`}
             >
               Let&rsquo;s Talk
               <span className="arrow arrow-ne">&#8599;</span>
@@ -131,6 +137,7 @@ export default function Nav() {
         <nav
           className="shell flex h-full flex-col justify-center gap-2 overflow-y-auto pt-24 pb-12"
           aria-label="Mobile"
+          data-lenis-prevent
         >
           {NAV_LINKS.map((link, i) => (
             <Link

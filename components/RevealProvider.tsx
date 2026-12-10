@@ -3,7 +3,8 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 
-const SELECTOR = ".reveal:not(.is-visible), .reveal-line:not(.is-visible)";
+const SELECTOR =
+  ".reveal:not(.is-visible), .reveal-line:not(.is-visible), .reveal-mask:not(.is-visible)";
 
 /**
  * One observer for the whole page. Any element with `.reveal` or `.reveal-line`

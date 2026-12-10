@@ -94,7 +94,7 @@ export default function CareersForm() {
   }
 
   return (
-    <div className="mt-16 border-t border-line pt-14">
+    <div id="apply" className="mt-16 scroll-mt-24 border-t border-line pt-14">
       <p className="eyebrow text-mid">Send Your Resume / Apply</p>
       <form onSubmit={handleSubmit} noValidate className="mt-8 grid gap-y-8 md:grid-cols-12 md:gap-x-10">
         {/* Invisible bot honeypot */}

@@ -1,5 +1,7 @@
 import CareersForm from "./CareersForm";
 import { EMAIL } from "@/lib/nav";
+import { ROLES } from "@/lib/careers";
+import Constellation from "./Constellation";
 
 const PILLARS = [
   {
@@ -19,23 +21,6 @@ const PILLARS = [
   },
 ] as const;
 
-const ROLES = [
-  {
-    title: "AI Engineer",
-    tag: "Engineering / AI",
-    body: "Build intelligent systems that automate, analyse and accelerate real workflows.",
-  },
-  {
-    title: "Product Engineer",
-    tag: "Engineering / Product",
-    body: "Own products end to end — from the first sketch to the shipped feature.",
-  },
-  {
-    title: "Automation Specialist",
-    tag: "Engineering / Automation",
-    body: "Connect technology, data and processes so the repetitive work disappears.",
-  },
-] as const;
 
 export default function CareersIndex() {
   return (
@@ -61,6 +46,8 @@ export default function CareersIndex() {
           </div>
         </div>
       </section>
+
+      <Constellation />
 
       <section className="band border-t border-line bg-off">
         <div className="shell">

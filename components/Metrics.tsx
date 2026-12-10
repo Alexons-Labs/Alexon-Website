@@ -1,3 +1,5 @@
+import RollingNumber from "./RollingNumber";
+
 const METRICS = [
   { value: "05", label: "Core Capabilities", detail: "AI, Software, Automation, Experimentation, Video" },
   { value: "06", label: "Projects & Products", detail: "Client platforms and in-house products, from pilot to production" },
@@ -14,7 +16,9 @@ export default function Metrics() {
             className="reveal"
             style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
           >
-            <p className="numeral text-6xl text-accent md:text-7xl">{m.value}</p>
+            <p className="numeral text-6xl text-accent md:text-7xl">
+              <RollingNumber value={m.value} />
+            </p>
             <p className="eyebrow mt-4 text-ink">{m.label}</p>
             <p className="mt-2 text-sm text-mid">{m.detail}</p>
           </div>

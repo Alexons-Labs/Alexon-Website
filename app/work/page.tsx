@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import WorkIndex from "@/components/WorkIndex";
+import WorkGallery from "@/components/WorkGallery";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -24,6 +25,7 @@ export default function WorkPage() {
           alt: "Alexons Digital Products & Software Engineering Laboratory",
         }}
       />
+      <WorkGallery />
       <WorkIndex />
     </>
   );

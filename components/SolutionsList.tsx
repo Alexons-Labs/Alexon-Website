@@ -1,4 +1,4 @@
-const SOLUTIONS = [
+export const SOLUTIONS = [
   {
     n: "01",
     title: "Artificial Intelligence",

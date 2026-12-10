@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import SolutionsList from "@/components/SolutionsList";
+import SolutionsStory from "@/components/SolutionsStory";
 import Approach from "@/components/Approach";
 
 export const metadata: Metadata = {
@@ -24,7 +24,7 @@ export default function SolutionsPage() {
           alt: "Alexons Intelligent AI Systems & Digital Solutions",
         }}
       />
-      <SolutionsList />
+      <SolutionsStory />
       <Approach />
     </>
   );

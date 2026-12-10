@@ -154,28 +154,46 @@
       color 0.45s var(--ease-out-quint);
   }
 
+  /* The fill lives on ::after so the hover glow (::before) can sit behind
+     it: inside the button's own stacking context, its background would
+     otherwise paint underneath the glow. */
   .btn-solid {
-    background: var(--color-accent);
+    background: transparent;
     color: var(--color-paper);
     border-color: var(--color-accent);
   }
 
+  .btn-solid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: var(--color-accent);
+    transition: background-color 0.45s var(--ease-out-quint);
+  }
+
   .btn-solid:hover {
-    background: var(--color-ink);
     border-color: var(--color-ink);
     color: var(--color-paper);
   }
 
+  .btn-solid:hover::after {
+    background: var(--color-ink);
+  }
+
   .on-dark .btn-solid {
-    background: var(--color-accent);
     color: var(--color-paper);
     border-color: var(--color-accent);
   }
 
   .on-dark .btn-solid:hover {
-    background: var(--color-paper);
     border-color: var(--color-paper);
     color: var(--color-ink);
+  }
+
+  .on-dark .btn-solid:hover::after {
+    background: var(--color-paper);
   }
 
   .btn-ghost:hover {
@@ -186,6 +204,90 @@
   .on-dark .btn-ghost:hover {
     background: var(--color-paper);
     color: var(--color-ink);
+  }
+
+  /* Animated brand-gradient glow behind solid buttons on hover */
+  @property --glow-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  .btn-solid {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .btn-solid::before {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--glow-angle),
+      #4e028e,
+      #c42acb,
+      #f7b5e5,
+      #7303b5,
+      #4e028e
+    );
+    filter: blur(12px);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease-out-quint);
+    animation: glow-spin 3s linear infinite;
+  }
+
+  .btn-solid:hover::before,
+  .btn-solid:focus-visible::before {
+    opacity: 0.85;
+  }
+
+  @keyframes glow-spin {
+    to {
+      --glow-angle: 360deg;
+    }
+  }
+
+  /* 3D tilt cards (driven by TiltProvider) with a light sheen */
+  [data-tilt] {
+    position: relative;
+    transform-style: preserve-3d;
+    transition:
+      transform 0.6s var(--ease-out-quint),
+      border-color 0.5s var(--ease-out-quint);
+    will-change: transform;
+  }
+
+  [data-tilt][data-tilting] {
+    transition:
+      transform 0.12s linear,
+      border-color 0.5s var(--ease-out-quint);
+  }
+
+  [data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at var(--mx, 50%) var(--my, 50%),
+      rgb(196 42 203 / 0.14),
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+
+  [data-tilt][data-tilting]::after {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-solid::before {
+      animation: none;
+    }
   }
 
   /* The arrow always leans toward where it is taking you */
@@ -267,6 +369,18 @@
     transition-delay: var(--reveal-delay, 0ms);
   }
 
+  /* Images that unmask upward as they arrive */
+  html.js .reveal-mask {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 1.2s var(--ease-out-quint);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js .is-visible .reveal-mask,
+  html.js .reveal-mask.is-visible {
+    clip-path: inset(0 0 0 0);
+  }
+
   html.js .is-visible .reveal-line > span,
   html.js .reveal-line.is-visible > span {
     transform: none;
@@ -317,6 +431,24 @@
     overflow: hidden;
   }
 
+  /* ---- Lenis smooth scroll -------------------------------------------- */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
   /* The curtain is server-rendered so it covers the hero from the very first
      paint, which means it must be opt-in rather than opt-out: with scripting
      off nothing would ever lift it, and the whole site would sit behind a black
@@ -359,9 +491,84 @@
       transform: none;
     }
 
+    html.js .reveal-mask {
+      clip-path: none;
+    }
+
     html[data-intro] .intro-stagger > * {
       opacity: 1;
       animation: none;
     }
+  }
+}
+
+/* ---- Sound toggle: four bars, dancing while sound is on --------------- */
+.sound-bar {
+  height: 4px;
+  transition: height 0.3s ease;
+}
+[data-sound="on"] .sound-bar {
+  animation: sound-bar 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.23s);
+}
+@keyframes sound-bar {
+  from { height: 4px; }
+  to { height: 14px; }
+}
+
+/* ---- Split headings: words rise out of their own masks ------------------ */
+.split .sw {
+  display: inline-block;
+  overflow: clip;
+  white-space: nowrap; /* scrambled symbols must not wrap inside a word */
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.split .sw-i {
+  display: inline-block;
+  transform: translate3d(0, 110%, 0) rotate(4deg);
+  transform-origin: 0 100%;
+  transition: transform 1s cubic-bezier(0.19, 1, 0.22, 1) var(--d, 0ms);
+}
+.split.split-in .sw-i {
+  transform: none;
+}
+
+/* ---- Marquee: alternate words drawn in outline ------------------------- */
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--color-ink);
+}
+
+/* ---- Curtain label: the destination rises in as the curtain covers ----- */
+.curtain-label {
+  transform: translate3d(0, 110%, 0);
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1) 0.15s;
+}
+.curtain-label[data-phase="covered"],
+.curtain-label[data-phase="covering"] {
+  transform: none;
+}
+.curtain-label[data-phase="revealing"] {
+  transform: translate3d(0, -110%, 0);
+  transition-delay: 0s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .split .sw-i,
+  .curtain-label {
+    transform: none !important;
+  }
+}
+
+/* ---- Footer wordmark: letters lift and blush under the pointer ---------- */
+@media (hover: hover) {
+  .wordmark-letter:hover {
+    color: var(--color-accent);
+    translate: 0 -0.06em;
+  }
+  .wordmark-letter {
+    transition: translate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   }
 }

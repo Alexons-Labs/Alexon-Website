@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const MAX = { name: 120, email: 200, brief: 2000 };
+const MAX = { name: 120, email: 200, brief: 2000, topic: 40 };
 
 function clean(value: unknown, limit: number) {
   return typeof value === "string" ? value.trim().slice(0, limit) : "";
@@ -39,6 +39,7 @@ export async function POST(request: Request) {
   const name = clean(data.name, MAX.name);
   const email = clean(data.email, MAX.email);
   const brief = clean(data.brief, MAX.brief);
+  const topic = clean(data.topic, MAX.topic);
 
   if (!name || !email || !brief) {
     return NextResponse.json(
@@ -77,8 +78,8 @@ export async function POST(request: Request) {
       from,
       to,
       replyTo: email,
-      subject: `New enquiry from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${brief}`,
+      subject: topic ? `New ${topic} enquiry from ${name}` : `New enquiry from ${name}`,
+      text: `Name: ${name}\nEmail: ${email}${topic ? `\nTopic: ${topic}` : ""}\n\n${brief}`,
     });
 
     if (error) {

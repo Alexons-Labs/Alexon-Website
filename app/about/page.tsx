@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import AboutStory from "@/components/AboutStory";
 import Values from "@/components/Values";
+import Founders from "@/components/Founders";
 import Team from "@/components/Team";
 import VisionBand from "@/components/VisionBand";
 
@@ -35,6 +36,7 @@ export default function AboutPage() {
         }}
       />
       <AboutStory />
+      <Founders />
       <Values />
       <Team />
       <VisionBand

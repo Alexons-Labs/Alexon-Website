@@ -1,65 +1,43 @@
 import Link from "next/link";
+import { CAPABILITIES } from "@/lib/capabilities";
 
-const CAPABILITIES = [
-  {
-    n: "01",
-    title: "Artificial Intelligence",
-    body: "Intelligent systems designed to automate, analyse and accelerate real-world workflows.",
-  },
-  {
-    n: "02",
-    title: "Software & Digital Products",
-    body: "Scalable digital experiences and products built around users and business outcomes.",
-  },
-  {
-    n: "03",
-    title: "Automation",
-    body: "Connecting technology, data and processes to eliminate repetitive work.",
-  },
-  {
-    n: "04",
-    title: "Experimentation",
-    body: "Turning emerging technologies into practical products and opportunities.",
-  },
-  {
-    n: "05",
-    title: "Video Editing",
-    body: "Cutting raw footage into finished, watchable stories - shaping pacing, captions, motion and sound so every second earns attention.",
-  },
-] as const;
 
 export default function Capabilities() {
   return (
-    <section id="capabilities" className="band border-t border-line">
+    <section id="capabilities" className="band border-t border-line bg-off">
       <div className="shell">
-        <p className="eyebrow reveal text-mid">Our Capabilities</p>
+        <p className="eyebrow reveal text-mid">What We Do</p>
+        <h2 className="display display-md mt-5 max-w-[16ch]">
+          <span className="reveal-line">
+            <span>Five ways we help</span>
+          </span>
+          <span className="reveal-line" style={{ "--reveal-delay": "100ms" } as React.CSSProperties}>
+            <span>you build.</span>
+          </span>
+        </h2>
 
-        <ul className="mt-14 md:mt-20">
+        <ul className="mt-12 grid gap-4 sm:grid-cols-2 md:mt-16 lg:grid-cols-5">
           {CAPABILITIES.map((item, i) => (
-            <li key={item.n} className="reveal" style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}>
+            <li
+              key={item.n}
+              className="reveal"
+              style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
+            >
               <Link
                 href="/solutions"
-                className="group grid items-start gap-x-10 gap-y-5 border-t border-line py-10 md:grid-cols-12 md:py-12"
+                data-tilt
+                className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-paper p-6 hover:border-accent"
               >
-                <span className="numeral text-sm text-mid md:col-span-1">{item.n}</span>
-
-                <h3 className="display text-2xl md:col-span-5 md:text-[2rem]">
-                  {item.title}
-                </h3>
-
-                <p className="max-w-[42ch] text-dark md:col-span-5">{item.body}</p>
-
-                <span
-                  aria-hidden
-                  className="arrow arrow-x justify-self-start text-2xl md:col-span-1 md:justify-self-end"
-                >
+                <span className="numeral text-sm font-bold text-accent">{item.n}</span>
+                <h3 className="display text-[1.375rem]">{item.title}</h3>
+                <p className="text-sm leading-relaxed text-dark">{item.body}</p>
+                <span aria-hidden className="arrow arrow-x mt-auto pt-3 text-lg">
                   &#8594;
                 </span>
               </Link>
             </li>
           ))}
         </ul>
-        <div className="rule" />
       </div>
     </section>
   );

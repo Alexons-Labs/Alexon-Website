@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import VoiceOrb from "./VoiceOrb";
 import { EMAIL, EMAIL_SECONDARY, PHONE, PHONE_DISPLAY, SOCIALS } from "@/lib/nav";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -8,10 +9,18 @@ type Status = "idle" | "sending" | "sent" | "error";
 const FIELDS = [
   { name: "name", label: "Your name", type: "text", autoComplete: "name" },
   { name: "email", label: "Your email", type: "email", autoComplete: "email" },
-  { name: "brief", label: "What are you building?", type: "text", autoComplete: "off" },
 ] as const;
 
-export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" | "h2" }) {
+const TOPICS = ["Website", "App", "AI / Automation", "Video", "Something else"] as const;
+
+export default function Contact({
+  headingLevel = "h2",
+  orb = false,
+}: {
+  headingLevel?: "h1" | "h2";
+  /** Show the listening orb beside the form (the Contact page). */
+  orb?: boolean;
+}) {
   const Heading = headingLevel;
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState("");
@@ -89,13 +98,41 @@ export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" |
               ))}
             </ul>
           </div>
+
+          {orb && (
+            <div className="reveal mt-14 hidden sm:block" style={{ "--reveal-delay": "340ms" } as React.CSSProperties}>
+              <VoiceOrb formId="contact-form" status={status} />
+            </div>
+          )}
         </div>
 
         <form
+          id="contact-form"
           onSubmit={onSubmit}
           className="reveal lg:col-span-6 lg:col-start-7"
           style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
         >
+          <fieldset className="mb-10">
+            <legend className="eyebrow text-mid">I need help with</legend>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {TOPICS.map((topic, i) => (
+                <label key={topic} className="cursor-pointer">
+                  <input
+                    type="radio"
+                    name="topic"
+                    value={topic}
+                    defaultChecked={i === 0}
+                    className="peer sr-only"
+                  />
+                  <span className="inline-flex min-h-[44px] items-center rounded-full border border-line px-5 text-sm transition-colors duration-300 peer-checked:border-accent peer-checked:bg-accent peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent hover:border-ink">
+                    {topic}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className="grid gap-x-8 sm:grid-cols-2">
           {FIELDS.map((field) => (
             <p key={field.name} className="group mb-10 text-left">
               <label htmlFor={field.name} className="eyebrow block text-left text-mid">
@@ -111,6 +148,21 @@ export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" |
               />
             </p>
           ))}
+          </div>
+
+          <p className="mb-10 text-left">
+            <label htmlFor="brief" className="eyebrow block text-mid">
+              Tell us about your project
+            </label>
+            <textarea
+              id="brief"
+              name="brief"
+              required
+              rows={4}
+              maxLength={2000}
+              className="mt-4 w-full resize-y rounded-2xl border border-line bg-transparent p-4 text-lg leading-relaxed outline-none transition-colors duration-500 focus:border-accent"
+            />
+          </p>
 
           {/* Invisible honeypot field to block automated spambots */}
           <div aria-hidden="true" className="hidden" style={{ display: "none" }}>
@@ -124,7 +176,7 @@ export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" |
             />
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-center gap-4 text-center">
+          <div className="flex flex-col items-start gap-4">
             {message && (
               <p
                 role="status"
@@ -136,7 +188,7 @@ export default function Contact({ headingLevel = "h2" }: { headingLevel?: "h1" |
             )}
 
             <button type="submit" disabled={status === "sending"} className="btn btn-solid group">
-              {status === "sending" ? "Sending" : "Send"}
+              {status === "sending" ? "Sending" : "Send message"}
               <span className="arrow arrow-x">&#8594;</span>
             </button>
           </div>

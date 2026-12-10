@@ -1,22 +1,18 @@
 import Link from "next/link";
-import LogoDraw from "./LogoDraw";
+import ParticleLogo from "./three/ParticleLogo";
+import GradientCanvas from "./GradientCanvas";
 
 export default function Hero() {
   return (
     <section className="relative flex min-h-[100svh] items-center pt-28 pb-16 md:pt-32 md:pb-20">
       <div className="shell grid w-full items-center gap-y-12 lg:grid-cols-12 lg:gap-x-12">
-        <div className="intro-stagger lg:col-span-7">
-          <div
-            className="flex items-center gap-3.5"
-            style={{ "--stagger": "0ms" } as React.CSSProperties}
-          >
-            <span className="signature text-3xl leading-none text-ink md:text-4xl">Alexons</span>
-            <span className="text-line text-lg font-light">/</span>
-            <p className="eyebrow text-mid">Technology &#215; Innovation</p>
-          </div>
+        <div className="intro-stagger lg:col-span-6">
+          <p className="eyebrow text-mid" style={{ "--stagger": "0ms" } as React.CSSProperties}>
+            Websites &middot; Apps &middot; AI &middot; Automation &middot; Video
+          </p>
 
           <h1
-            className="display display-xl mt-7"
+            className="display mt-7 text-[clamp(2.75rem,6vw,6.25rem)]"
             style={{ "--stagger": "120ms" } as React.CSSProperties}
           >
             We Build
@@ -28,43 +24,42 @@ export default function Hero() {
             className="lede mt-8 text-dark"
             style={{ "--stagger": "260ms" } as React.CSSProperties}
           >
-            We create intelligent technology, digital products, and solutions
-            that turn ambitious ideas into real-world impact.
+            Websites, apps and AI automation for growing businesses, designed,
+            built and launched by one team.
           </p>
 
           <div
             className="mt-10 flex flex-wrap items-center gap-4"
             style={{ "--stagger": "380ms" } as React.CSSProperties}
           >
-            <Link href="/solutions" className="btn btn-solid group">
-              Explore Alexons
+            <Link href="/work" className="btn btn-solid group">
+              See our work
               <span className="arrow arrow-x">&#8594;</span>
             </Link>
             <Link href="/contact" className="btn btn-ghost group">
-              Start a conversation
+              Start a project
               <span className="arrow arrow-ne">&#8599;</span>
             </Link>
           </div>
         </div>
 
-        {/* The brand mark — fully framed, beautifully scaled, and centered in the right column */}
-        <div className="flex items-center justify-center lg:col-span-5 lg:justify-end">
-          <div className="w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[420px] xl:max-w-[460px]">
-            <LogoDraw
-              id="hero"
-              className="h-auto w-full text-ink"
-              title="Alexons"
-            />
-          </div>
+        <div className="intro-stagger lg:col-span-6">
+          <GradientCanvas
+            fluid
+            className="flex aspect-[5/4] w-full items-center justify-center rounded-[1.75rem] text-paper"
+            style={{ "--stagger": "200ms" } as React.CSSProperties}
+          >
+            <ParticleLogo />
+            <Link
+              href="/work"
+              className="absolute bottom-4 left-4 inline-flex items-center gap-2.5 rounded-full bg-paper py-2.5 pr-4 pl-3 text-sm text-ink transition-transform duration-300 hover:-translate-y-0.5 sm:bottom-5 sm:left-5"
+            >
+              <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+              Now live: <strong className="font-semibold">FoodHub Cakes</strong>
+            </Link>
+          </GradientCanvas>
         </div>
       </div>
-
-      <span
-        aria-hidden
-        className="eyebrow absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-mid md:block"
-      >
-        Scroll
-      </span>
     </section>
   );
 }

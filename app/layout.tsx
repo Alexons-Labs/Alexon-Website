@@ -2,8 +2,19 @@ import type { Metadata, Viewport } from "next";
 import { Allura, Inter, Space_Grotesk } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import NextPage from "@/components/NextPage";
 import Preloader from "@/components/Preloader";
 import RevealProvider from "@/components/RevealProvider";
+import SmoothScroll from "@/components/SmoothScroll";
+import PageTransition from "@/components/PageTransition";
+import Cursor from "@/components/Cursor";
+import TiltProvider from "@/components/TiltProvider";
+import InkCursor from "@/components/InkCursor";
+import Scramble from "@/components/Scramble";
+import { SoundEvents } from "@/components/Sound";
+import SplitHeadings from "@/components/SplitHeadings";
+import Magnetic from "@/components/Magnetic";
+import ScrollSkew from "@/components/ScrollSkew";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -111,6 +122,11 @@ const SCHEMA_ORG = JSON.stringify({
       image: "https://alexon.in/og.png",
       description:
         "Alexons is a technology company building intelligent products, platforms and solutions that turn ambitious ideas into real-world impact.",
+      foundingDate: "2026",
+      founder: [
+        { "@type": "Person", name: "M S Arul", jobTitle: "Founder & CEO" },
+        { "@type": "Person", name: "Kishore Kumar R", jobTitle: "Co-Founder & CTO" },
+      ],
       sameAs: [
         "https://www.linkedin.com/company/alexon-labs",
         "https://github.com/alexon-labs",
@@ -164,7 +180,18 @@ export default function RootLayout({
         <Nav />
         <main id="top">{children}</main>
         <Footer />
+        <NextPage />
         <RevealProvider />
+        <SmoothScroll />
+        <PageTransition />
+        <Cursor />
+        <TiltProvider />
+        <InkCursor />
+        <Scramble />
+        <SoundEvents />
+        <SplitHeadings />
+        <Magnetic />
+        <ScrollSkew />
       </body>
     </html>
   );
