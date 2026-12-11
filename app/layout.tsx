@@ -180,8 +180,17 @@ export default function RootLayout({
       </head>
       <body>
         <Preloader />
+        {/* First Tab stop: jump past the navigation to the page content. */}
+        <a
+          href="#top"
+          className="eyebrow sr-only rounded-full bg-ink px-5 py-3 text-paper focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[200]"
+        >
+          Skip to content
+        </a>
         <Nav />
-        <main id="top">{children}</main>
+        <main id="top" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
         <Footer />
         <NextPage />
         <RevealProvider />

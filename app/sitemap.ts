@@ -13,6 +13,7 @@ const ROUTES = [
   "/terms-and-conditions",
   "/privacy-policy",
   "/insights",
+  "/process",
   ...PROJECTS.map(projectHref),
   ...POSTS.map(postHref),
   ...SERVICES.map(serviceHref),

@@ -15,8 +15,7 @@ export default function Logo({
     <svg
       viewBox={LOGO_VIEWBOX}
       className={className}
-      role="img"
-      aria-label={title}
+      {...(title ? { role: "img", "aria-label": title } : { "aria-hidden": true })}
       fill="none"
     >
       <path d={MARK} fill="currentColor" />

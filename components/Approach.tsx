@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const STEPS = [
   {
     n: "01",
@@ -44,6 +46,9 @@ export default function Approach({ heading = false }: { heading?: boolean }) {
             </div>
           ))}
         </div>
+        <Link href="/process" className="eyebrow link-sweep group reveal mt-14 inline-flex items-center gap-2 text-paper">
+          See how we work <span className="arrow arrow-x">&#8594;</span>
+        </Link>
       </div>
     </section>
   );

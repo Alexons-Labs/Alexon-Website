@@ -35,19 +35,69 @@ export const PROCESS = [
   {
     title: "Understand",
     body: "A first conversation about the problem, the people it affects and what success looks like. You get a written scope and estimate.",
+    detail: [
+      "A call to understand the goal, the users and any constraints",
+      "A look at what already exists: tools, data, designs, code",
+      "Honest advice, including when something is not worth building",
+    ],
+    outcome: "A written scope, plan and estimate",
   },
   {
     title: "Shape",
     body: "We design the approach and show it early: flows, prototypes or a first cut, so decisions are made on something real.",
+    detail: [
+      "User flows, screens or a working prototype, depending on the project",
+      "Technical approach chosen for your situation, not by habit",
+      "Feedback rounds before the full build begins",
+    ],
+    outcome: "An agreed design and approach",
   },
   {
     title: "Build",
     body: "Short cycles with regular check-ins. You see progress as it happens, not at the end.",
+    detail: [
+      "Work delivered in short cycles you can see and try",
+      "Regular updates in plain language",
+      "Testing on real devices, phones first",
+    ],
+    outcome: "A working product, tested and ready",
   },
   {
     title: "Launch & support",
     body: "We ship it properly, hand over what you need to run it, and stay available as it grows.",
+    detail: [
+      "Launch, monitoring and fixes in the first weeks",
+      "Handover of access, documentation and know-how",
+      "Ongoing improvements if and when you need them",
+    ],
+    outcome: "A live product and a team that knows it",
   },
+] as const;
+
+/** Ways to work together; no prices here, those come with the written scope. */
+export const ENGAGEMENTS = [
+  {
+    title: "Pilot",
+    body: "A short, focused build that tests one idea or technology before you commit to more.",
+    fit: "Good for: new ideas, AI experiments",
+  },
+  {
+    title: "Project",
+    body: "A defined scope, from first conversation to launch, with a plan and estimate agreed up front.",
+    fit: "Good for: websites, apps, automations",
+  },
+  {
+    title: "Ongoing",
+    body: "Continued improvements, new features and support for something already running.",
+    fit: "Good for: growing products, regular video work",
+  },
+] as const;
+
+export const PRINCIPLES = [
+  { title: "Scope in writing", body: "You know what is being built, and the plan, before work starts." },
+  { title: "Progress you can see", body: "Short cycles and regular updates instead of a big reveal at the end." },
+  { title: "Plain language", body: "Decisions explained clearly, without jargon." },
+  { title: "Phones first", body: "Everything is designed and tested for small screens and slow networks." },
 ] as const;
 
 export const SERVICES: Service[] = [

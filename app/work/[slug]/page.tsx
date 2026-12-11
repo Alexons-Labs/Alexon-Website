@@ -95,7 +95,9 @@ export default async function CaseStudyPage({ params }: Params) {
               </dd>
             </div>
             {(p.url || p.github || p.videoUrl) && (
-              <div className="col-span-2 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="col-span-2">
+                <dt className="sr-only">Links</dt>
+                <dd className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 {p.url && (
                   <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-solid group justify-center">
                     Visit the site <span className="arrow arrow-ne">&#8599;</span>
@@ -111,6 +113,7 @@ export default async function CaseStudyPage({ params }: Params) {
                     Watch the walkthrough <span className="arrow">&#8595;</span>
                   </a>
                 )}
+                </dd>
               </div>
             )}
           </dl>
@@ -118,7 +121,7 @@ export default async function CaseStudyPage({ params }: Params) {
       </section>
 
       {/* ---- What we built --------------------------------------------------------------- */}
-      <section className="band border-t border-line bg-off">
+      <section className="band border-t border-line">
         <div className="shell">
           <p className="eyebrow reveal text-mid">What we built</p>
           <ol className="mt-10 md:mt-14">

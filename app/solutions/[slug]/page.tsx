@@ -141,7 +141,12 @@ export default async function ServicePage({ params }: Params) {
       {/* ---- How we work ---------------------------------------------------------------- */}
       <section className="band border-t border-line bg-off">
         <div className="shell">
-          <p className="eyebrow reveal text-mid">How we work</p>
+          <div className="flex items-baseline justify-between gap-6">
+            <p className="eyebrow reveal text-mid">How we work</p>
+            <Link href="/process" className="eyebrow link-sweep text-mid">
+              In detail
+            </Link>
+          </div>
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4">
             {PROCESS.map((step, i) => (
               <li

@@ -179,10 +179,10 @@ export default function WorkIndex() {
                     href={projectHref(item)}
                     data-morph
                     data-cursor="View"
-                    aria-label={`${item.title} case study`}
                     className="group relative block overflow-hidden rounded-xl border border-line bg-off transition-all duration-500 hover:border-ink shadow-sm hover:shadow-md">
-                    {/* Browser Chrome Header */}
-                    <div className="flex items-center justify-between border-b border-line bg-paper/80 px-4 py-2.5 backdrop-blur-sm">
+                    <span className="sr-only">{item.title} case study</span>
+                    {/* Browser Chrome Header (decorative) */}
+                    <div aria-hidden className="flex items-center justify-between border-b border-line bg-paper/80 px-4 py-2.5 backdrop-blur-sm">
                       <div className="flex items-center gap-1.5">
                         <span className="h-2 w-2 rounded-full bg-ink/20" />
                         <span className="h-2 w-2 rounded-full bg-ink/20" />

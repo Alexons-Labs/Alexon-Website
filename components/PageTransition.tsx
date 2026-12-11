@@ -8,6 +8,7 @@ const LABELS: Record<string, string> = {
   "/": "Home",
   "/privacy-policy": "Privacy",
   "/terms-and-conditions": "Terms",
+  "/process": "How We Work",
   ...Object.fromEntries(NAV_LINKS.map((l) => [l.href, l.label])),
 };
 

@@ -12,7 +12,8 @@
   --color-paper: #ffffff;
   --color-off: #f7f7f7;
   --color-line: #e5e5e5;
-  --color-mid: #888888;
+  /* 5.3:1 on white, 5:1 on --color-off: passes WCAG AA for small text. */
+  --color-mid: #6b6b6b;
   --color-dark: #1a1a1a;
   --color-accent: #C42ACB;
 

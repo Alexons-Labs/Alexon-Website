@@ -5,6 +5,7 @@ import Marquee from "@/components/Marquee";
 import Approach from "@/components/Approach";
 import Metrics from "@/components/Metrics";
 import Contact from "@/components/Contact";
+import LatestInsights from "@/components/LatestInsights";
 
 export default function Home() {
   return (
@@ -15,6 +16,7 @@ export default function Home() {
       <Marquee />
       <Approach heading />
       <Metrics />
+      <LatestInsights />
       <Contact />
     </>
   );
