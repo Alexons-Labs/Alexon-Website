@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CAPABILITIES } from "@/lib/capabilities";
+import { SERVICES, serviceHref } from "@/lib/services";
 
 
 export default function Capabilities() {
@@ -24,7 +25,7 @@ export default function Capabilities() {
               style={{ "--reveal-delay": `${i * 80}ms` } as React.CSSProperties}
             >
               <Link
-                href="/solutions"
+                href={(() => { const s = SERVICES.find((x) => x.n === item.n); return s ? serviceHref(s) : "/solutions"; })()}
                 data-tilt
                 className="group flex h-full flex-col gap-3 rounded-2xl border border-line bg-paper p-6 hover:border-accent"
               >

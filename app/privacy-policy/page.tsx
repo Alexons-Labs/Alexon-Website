@@ -34,6 +34,12 @@ export default function PrivacyPolicyPage() {
                 contact inquiry, or career application. This may include your name, email address, the project details you
                 choose to share, and resume attachments.
               </p>
+              <p className="mt-4 leading-relaxed">
+                We also measure how the site is used with Vercel Web Analytics and Speed Insights. They record
+                anonymous, aggregated information such as pages viewed, country, device type and page loading speed. They do not
+                use cookies and do not identify you personally. When you send an enquiry we count that it was sent and which
+                service it was about, never your name, email or message.
+              </p>
             </div>
 
             <div>

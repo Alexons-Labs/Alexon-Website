@@ -1,55 +1,7 @@
-export const SOLUTIONS = [
-  {
-    n: "01",
-    title: "Artificial Intelligence",
-    lead: "Intelligent systems designed to automate, analyse and accelerate real-world workflows.",
-    points: [
-      "Turn raw data into decisions",
-      "Automate repetitive work into done",
-      "Personalise products at scale",
-    ],
-  },
-  {
-    n: "02",
-    title: "Software & Digital Products",
-    lead: "Scalable digital experiences and products built around users and business outcomes.",
-    points: [
-      "Web, mobile and internal products",
-      "Platforms that grow with the business",
-      "Design-led, outcome-first delivery",
-    ],
-  },
-  {
-    n: "03",
-    title: "Automation",
-    lead: "Connecting technology, data and processes to eliminate repetitive work.",
-    points: [
-      "Workflow automation across teams",
-      "Data pipelines that run themselves",
-      "Systems that talk to each other",
-    ],
-  },
-  {
-    n: "04",
-    title: "Experimentation",
-    lead: "Turning emerging technologies into practical products and opportunities.",
-    points: [
-      "Rapid prototyping and pilots",
-      "Measured adoption of new technology",
-      "Ideas pressure-tested before investment",
-    ],
-  },
-  {
-    n: "05",
-    title: "Video Editing",
-    lead: "Cutting raw footage into finished, watchable stories — shaping pacing, captions, motion and sound so every second earns attention.",
-    points: [
-      "High-retention storytelling and pacing",
-      "Dynamic captions, sound design and motion",
-      "Multi-platform video assets tailored for engagement",
-    ],
-  },
-] as const;
+import Link from "next/link";
+import { SERVICES, serviceHref } from "@/lib/services";
+
+export const SOLUTIONS = SERVICES;
 
 export default function SolutionsList() {
   return (
@@ -72,6 +24,9 @@ export default function SolutionsList() {
                 <div className="md:col-span-5">
                   <h2 className="display text-2xl md:text-[2rem]">{s.title}</h2>
                   <p className="mt-5 max-w-[44ch] text-dark">{s.lead}</p>
+                  <Link href={serviceHref(s)} className="eyebrow link-sweep group mt-6 inline-flex items-center gap-2 text-accent">
+                    Explore {s.short} <span className="arrow arrow-x">&#8594;</span>
+                  </Link>
                 </div>
 
                 <ul className="space-y-3 md:col-span-5 md:col-start-8">

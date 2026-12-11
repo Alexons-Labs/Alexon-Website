@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PROJECTS, projectHref } from "@/lib/projects";
 import { POSTS, postHref } from "@/lib/insights";
+import { SERVICES, serviceHref } from "@/lib/services";
 
 const ROUTES = [
   "",
@@ -14,6 +15,7 @@ const ROUTES = [
   "/insights",
   ...PROJECTS.map(projectHref),
   ...POSTS.map(postHref),
+  ...SERVICES.map(serviceHref),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

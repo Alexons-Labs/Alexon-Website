@@ -16,6 +16,8 @@ import { SoundEvents } from "@/components/Sound";
 import SplitHeadings from "@/components/SplitHeadings";
 import Magnetic from "@/components/Magnetic";
 import ScrollSkew from "@/components/ScrollSkew";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -194,6 +196,9 @@ export default function RootLayout({
         <SplitHeadings />
         <Magnetic />
         <ScrollSkew />
+        {/* Cookieless page views and real-visitor Core Web Vitals (Vercel). */}
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

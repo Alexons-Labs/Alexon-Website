@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import SolutionsList, { SOLUTIONS } from "./SolutionsList";
 import { scrollToY } from "./SmoothScroll";
+import Link from "next/link";
+import { serviceHref } from "@/lib/services";
 
 /**
  * The five services as a pinned story. The section holds still while the
@@ -162,6 +164,13 @@ export default function SolutionsStory() {
                       </li>
                     ))}
                   </ul>
+                  <Link
+                    href={serviceHref(s)}
+                    tabIndex={i === active ? undefined : -1}
+                    className="btn btn-ghost group mt-6 border-white/30 text-paper hover:border-accent md:mt-9"
+                  >
+                    Explore {s.short} <span className="arrow arrow-x">&#8594;</span>
+                  </Link>
                 </article>
               ))}
             </div>
