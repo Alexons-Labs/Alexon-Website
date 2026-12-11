@@ -4,32 +4,23 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { JOURNEY } from "@/lib/journey";
+
 /**
- * The end of every page keeps going. Past the footer, the next page's name
- * is pinned on screen; scrolling on fills a ring and opens a window onto the
- * next page, and at the end the site carries the visitor there. Scrolling
- * back up cancels at any point. The pages form a loop, so the whole site can
- * be read just by scrolling.
+ * The end of each journey page keeps going (see lib/journey.ts). Where the
+ * footer would be, the next page's name is pinned on screen; scrolling on
+ * fills a ring and opens a window onto the next page, and at the end the site
+ * carries the visitor there. Scrolling back up cancels at any point. The
+ * journey ends on Contact, which shows the footer.
  *
  * Under reduced motion it is a plain link.
  */
-type Stop = { href: string; label: string; image?: string };
-
-const CHAIN: Record<string, Stop> = {
-  "/": { href: "/work", label: "Our Work", image: "/images/work_hero.jpg" },
-  "/work": { href: "/solutions", label: "Solutions", image: "/images/solutions.jpg" },
-  "/solutions": { href: "/about", label: "About Us", image: "/images/about.jpg" },
-  "/about": { href: "/careers", label: "Careers", image: "/images/careers.jpg" },
-  "/careers": { href: "/insights", label: "Insights", image: "/images/work_horizon.jpg" },
-  "/insights": { href: "/contact", label: "Contact" },
-  "/contact": { href: "/", label: "Home" },
-};
 
 const RING = 2 * Math.PI * 46;
 
 export default function NextPage() {
   const pathname = usePathname();
-  const next = CHAIN[pathname];
+  const next = JOURNEY[pathname];
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const linkRef = useRef<HTMLAnchorElement | null>(null);

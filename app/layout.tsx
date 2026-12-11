@@ -4,6 +4,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import SiteContact from "@/components/SiteContact";
 import NextPage from "@/components/NextPage";
+import FooterGate from "@/components/FooterGate";
 import Preloader from "@/components/Preloader";
 import RevealProvider from "@/components/RevealProvider";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -74,7 +75,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Alexons — Building intelligent technology for what comes next.",
     description:
-      "A technology company building intelligent products, platforms and solutions that turn ambitious ideas into real-world impact.",
+      "A technology company building intelligent products, platforms and solutions that turn ambitious ideas into real-world impact.",
   },
   icons: {
     icon: [
@@ -196,8 +197,10 @@ export default function RootLayout({
           {children}
           <SiteContact />
         </main>
-        <Footer />
         <NextPage />
+        <FooterGate>
+          <Footer />
+        </FooterGate>
         <RevealProvider />
         <SmoothScroll />
         <PageTransition />
