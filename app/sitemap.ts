@@ -1,3 +1,4 @@
+import { SITE_URL } from "@/lib/site";
 import type { MetadataRoute } from "next";
 import { PROJECTS, projectHref } from "@/lib/projects";
 import { POSTS, postHref } from "@/lib/insights";
@@ -21,7 +22,7 @@ const ROUTES = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return ROUTES.map((route) => ({
-    url: `https://alexon.in${route}`,
+    url: `${SITE_URL}${route}`,
     lastModified: new Date(),
     changeFrequency: "monthly",
     priority: route === "" ? 1 : 0.7,

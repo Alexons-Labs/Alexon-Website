@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Logo from "./Logo";
 import { SoundToggle } from "./Sound";
+import { openSearch } from "./SearchDialog";
 import { NAV_LINKS } from "@/lib/nav";
 
 type Mode = "top" | "light" | "dark";
@@ -100,6 +101,21 @@ export default function Nav() {
           </nav>
 
           <div className="flex items-center gap-4 sm:gap-6">
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(false);
+                openSearch();
+              }}
+              aria-label="Search (Ctrl + K)"
+              title="Search (Ctrl + K)"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center"
+            >
+              <svg aria-hidden viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+            </button>
             <SoundToggle />
             <Link
               href="/contact"

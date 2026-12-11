@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,7 +16,7 @@ import {
 
 type Params = { params: Promise<{ slug: string }> };
 
-const SITE = "https://www.alexon.in";
+const SITE = SITE_URL;
 
 export function generateStaticParams() {
   return POSTS.map((p) => ({ slug: p.slug }));
@@ -32,7 +33,6 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       type: "article",
       title: p.title,
       description: p.excerpt,
-      images: [p.image],
       publishedTime: p.date,
     },
   };

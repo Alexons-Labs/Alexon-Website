@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: `${p.title} · Case Study`,
     description: p.tagline ?? p.summary,
     alternates: { canonical: projectHref(p) },
-    openGraph: { title: `${p.title} · Alexons`, description: p.tagline ?? p.summary, images: [p.image] },
+    openGraph: { title: `${p.title} · Alexons`, description: p.tagline ?? p.summary },
   };
 }
 

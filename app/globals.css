@@ -493,6 +493,12 @@
     animation-delay: calc(1.5s + var(--reveal-delay, 0ms));
   }
 
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
   @keyframes line-rise {
     from {
       transform: translateY(105%);

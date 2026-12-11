@@ -16,8 +16,12 @@ import { SoundEvents } from "@/components/Sound";
 import SplitHeadings from "@/components/SplitHeadings";
 import Magnetic from "@/components/Magnetic";
 import ScrollSkew from "@/components/ScrollSkew";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import SearchDialog from "@/components/SearchDialog";
+import { buildSearchIndex } from "@/lib/searchIndex";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -41,7 +45,7 @@ const allura = Allura({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://alexon.in"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "Alexons — Building intelligent technology for what comes next.",
     template: "%s — Alexons",
@@ -52,7 +56,7 @@ export const metadata: Metadata = {
     title: "Alexons — Building intelligent technology for what comes next.",
     description:
       "A technology company building intelligent products, platforms and solutions that turn ambitious ideas into real-world impact.",
-    url: "https://alexon.in",
+    url: SITE_URL,
     siteName: "Alexons",
     images: [
       {
@@ -69,8 +73,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Alexons — Building intelligent technology for what comes next.",
     description:
-      "A technology company building intelligent products, platforms and solutions that turn ambitious ideas into real-world impact.",
-    images: ["/og.png"],
+      "A technology company building intelligent products, platforms and solutions that turn ambitious ideas into real-world impact.",
   },
   icons: {
     icon: [
@@ -118,11 +121,11 @@ const SCHEMA_ORG = JSON.stringify({
   "@graph": [
     {
       "@type": "Organization",
-      "@id": "https://alexon.in/#organization",
+      "@id": `${SITE_URL}/#organization`,
       name: "Alexons",
-      url: "https://alexon.in",
-      logo: "https://alexon.in/logo.svg",
-      image: "https://alexon.in/og.png",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.svg`,
+      image: `${SITE_URL}/og.png`,
       description:
         "Alexons is a technology company building intelligent products, platforms and solutions that turn ambitious ideas into real-world impact.",
       foundingDate: "2026",
@@ -152,11 +155,11 @@ const SCHEMA_ORG = JSON.stringify({
     },
     {
       "@type": "WebSite",
-      "@id": "https://alexon.in/#website",
-      url: "https://alexon.in",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: "Alexons",
       publisher: {
-        "@id": "https://alexon.in/#organization",
+        "@id": `${SITE_URL}/#organization`,
       },
     },
   ],
@@ -205,6 +208,8 @@ export default function RootLayout({
         <SplitHeadings />
         <Magnetic />
         <ScrollSkew />
+        <WhatsAppButton />
+        <SearchDialog items={buildSearchIndex()} />
         {/* Cookieless page views and real-visitor Core Web Vitals (Vercel). */}
         <Analytics />
         <SpeedInsights />

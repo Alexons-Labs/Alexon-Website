@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +9,7 @@ import { PROCESS, SERVICES, serviceBySlug, serviceHref } from "@/lib/services";
 
 type Params = { params: Promise<{ slug: string }> };
 
-const SITE = "https://www.alexon.in";
+const SITE = SITE_URL;
 
 export function generateStaticParams() {
   return SERVICES.map((s) => ({ slug: s.slug }));
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     title: s.seoTitle,
     description: s.seoDescription,
     alternates: { canonical: serviceHref(s) },
-    openGraph: { title: `${s.seoTitle} · Alexons`, description: s.seoDescription, images: [s.image] },
+    openGraph: { title: `${s.seoTitle} · Alexons`, description: s.seoDescription },
   };
 }
 
