@@ -35,7 +35,14 @@ const chip =
 const field =
   "mt-4 w-full border-b border-line bg-transparent pb-3 text-left text-lg outline-none transition-colors duration-500 focus:border-accent";
 
-export default function ProjectForm({ onStatus }: { onStatus?: (s: FormStatus) => void }) {
+export default function ProjectForm({
+  onStatus,
+  service,
+}: {
+  onStatus?: (s: FormStatus) => void;
+  /** Preselect this service on the first step (without skipping it). */
+  service?: string;
+}) {
   const formRef = useRef<HTMLFormElement | null>(null);
   const [js, setJs] = useState(false);
   const [step, setStep] = useState(0);
@@ -55,8 +62,11 @@ export default function ProjectForm({ onStatus }: { onStatus?: (s: FormStatus) =
     if (match) {
       setTopic(match.value);
       setStep(1);
+      return;
     }
-  }, []);
+    const given = TOPICS.find((t) => t.service && t.service === service);
+    if (given) setTopic(given.value);
+  }, [service]);
 
   // Move focus to the new step's heading, so keyboard and screen-reader
   // users land where the content changed. Skipped on the first render.

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     "Engineering notes from Alexons: performance, motion, 3D on the web and how we build fast, considered digital products.",
   alternates: {
     canonical: "/insights",
+    types: { "application/rss+xml": [{ url: "/insights/rss.xml", title: "Alexons Insights" }] },
   },
 };
 
@@ -112,6 +113,20 @@ export default function InsightsPage() {
           </div>
         </section>
       )}
+
+      <section className="border-t border-line py-10">
+        <div className="shell flex flex-wrap items-center justify-between gap-4">
+          <p className="text-sm text-mid">New notes appear here first. Follow along in your feed reader.</p>
+          <a href="/insights/rss.xml" className="eyebrow link-sweep inline-flex min-h-[44px] items-center gap-2 text-mid">
+            <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4 text-accent" fill="currentColor">
+              <circle cx="5" cy="19" r="2.2" />
+              <path d="M3 10.5v3a7.5 7.5 0 0 1 7.5 7.5h3A10.5 10.5 0 0 0 3 10.5Z" />
+              <path d="M3 3.5v3A14.5 14.5 0 0 1 17.5 21h3A17.5 17.5 0 0 0 3 3.5Z" />
+            </svg>
+            RSS feed
+          </a>
+        </div>
+      </section>
     </>
   );
 }

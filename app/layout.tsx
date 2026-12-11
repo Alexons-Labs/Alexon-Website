@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Allura, Inter, Space_Grotesk } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import SiteContact from "@/components/SiteContact";
 import NextPage from "@/components/NextPage";
 import Preloader from "@/components/Preloader";
 import RevealProvider from "@/components/RevealProvider";
@@ -193,6 +194,7 @@ export default function RootLayout({
         <Nav />
         <main id="top" tabIndex={-1} className="outline-none">
           {children}
+          <SiteContact />
         </main>
         <Footer />
         <NextPage />

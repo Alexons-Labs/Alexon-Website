@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import CopyButton from "./CopyButton";
 import Logo3D from "./three/Logo3D";
 import FooterWordmark from "./FooterWordmark";
 import { EMAIL, EMAIL_SECONDARY, NAV_LINKS, PHONE, PHONE_DISPLAY, SOCIALS } from "@/lib/nav";
@@ -82,18 +83,24 @@ export default function Footer() {
               >
                 {PHONE_DISPLAY}
               </a>
-              <a
-                href={`mailto:${EMAIL}`}
-                className="link-sweep block break-all text-base text-white/80 sm:break-normal sm:text-lg"
-              >
-                {EMAIL}
-              </a>
-              <a
-                href={`mailto:${EMAIL_SECONDARY}`}
-                className="link-sweep block break-all text-base text-white/80 sm:break-normal sm:text-lg"
-              >
-                {EMAIL_SECONDARY}
-              </a>
+              <div className="flex items-center gap-3">
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="link-sweep min-w-0 break-all text-base text-white/80 sm:break-normal sm:text-lg"
+                >
+                  {EMAIL}
+                </a>
+                <CopyButton value={EMAIL} tone="dark" />
+              </div>
+              <div className="flex items-center gap-3">
+                <a
+                  href={`mailto:${EMAIL_SECONDARY}`}
+                  className="link-sweep min-w-0 break-all text-base text-white/80 sm:break-normal sm:text-lg"
+                >
+                  {EMAIL_SECONDARY}
+                </a>
+                <CopyButton value={EMAIL_SECONDARY} tone="dark" />
+              </div>
             </div>
           </div>
 

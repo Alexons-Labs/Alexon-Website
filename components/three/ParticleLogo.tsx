@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadScene, whenIdle } from "@/lib/whenNear";
 import LogoDraw from "../LogoDraw";
 
 /**
  * Hero mark: the drawn SVG logo shows first (and stays if WebGL is missing),
  * then the particle version takes over once its first frame is on screen.
- * three.js is imported on demand, so it never weighs on the first load.
+ * three.js is imported once the page is idle, and skipped in low-data mode.
  */
 export default function ParticleLogo() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -19,7 +20,10 @@ export default function ParticleLogo() {
     if (!canvas) return;
 
     const intro = document.documentElement.dataset.intro === "playing";
-    import("@/lib/three/particleLogo")
+    // After load and idle: the drawn logo covers the wait, and three.js
+    // stays off the critical path on phones.
+    whenIdle()
+      .then(() => loadScene(() => import("@/lib/three/particleLogo")))
       .then(({ mountParticleLogo }) => {
         if (cancelled) return;
         try {

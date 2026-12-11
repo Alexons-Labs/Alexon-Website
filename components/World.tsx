@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadScene, lowData } from "@/lib/whenNear";
 import { CAPABILITIES } from "@/lib/capabilities";
 import { currentHour, phaseName } from "@/lib/three/timeOfDay";
 
@@ -42,7 +43,7 @@ export default function World() {
         return false;
       }
     })();
-    setMode(reduced || !gl ? "static" : "live");
+    setMode(reduced || !gl || lowData() ? "static" : "live");
   }, []);
 
   useEffect(() => {
@@ -89,7 +90,7 @@ export default function World() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         near.disconnect();
-        import("@/lib/three/world")
+        loadScene(() => import("@/lib/three/world"))
           .then(({ mountWorld }) => {
             if (cancelled) return;
             try {

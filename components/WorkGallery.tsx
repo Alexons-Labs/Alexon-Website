@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { whenNear } from "@/lib/whenNear";
+import { whenNear, loadScene } from "@/lib/whenNear";
 import { PROJECTS, projectHref } from "@/lib/projects";
 import { morphTo } from "./MorphTransition";
 
@@ -66,7 +66,7 @@ export default function WorkGallery() {
     };
 
     near.ready
-      .then(() => import("@/lib/three/workGallery"))
+      .then(() => loadScene(() => import("@/lib/three/workGallery")))
       .then(({ mountWorkGallery }) => {
         if (cancelled) return;
         try {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadScene } from "@/lib/whenNear";
 import SolutionsList, { SOLUTIONS } from "./SolutionsList";
 import { scrollToY } from "./SmoothScroll";
 import Link from "next/link";
@@ -72,7 +73,7 @@ export default function SolutionsStory() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         near.disconnect();
-        import("@/lib/three/serviceMorph")
+        loadScene(() => import("@/lib/three/serviceMorph"))
           .then(({ mountServiceMorph }) => {
             if (cancelled) return;
             try {

@@ -1,4 +1,5 @@
-import Link from "next/link";
+import NotFoundHelp from "@/components/NotFoundHelp";
+import { buildSearchIndex } from "@/lib/searchIndex";
 import Lost404 from "@/components/Lost404";
 
 export default function NotFound() {
@@ -17,13 +18,9 @@ export default function NotFound() {
           Doesn&rsquo;t Exist <span className="text-accent">Yet.</span>
         </h1>
         <p className="mt-10 max-w-[38ch] text-lg text-paper/70">
-          The link may be old, or the page may still be on its way. Move your pointer to piece it
-          back together.
+          The link may be old, or the page may still be on its way. Try one of these, or search the site.
         </p>
-        <Link href="/" className="btn btn-solid pointer-events-auto group mt-12">
-          Back to home
-          <span className="arrow arrow-x">&#8594;</span>
-        </Link>
+        <NotFoundHelp items={buildSearchIndex()} />
       </div>
     </section>
   );

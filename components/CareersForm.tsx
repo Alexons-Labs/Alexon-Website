@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { EMAIL as SUPPORT_EMAIL } from "@/lib/nav";
+import { track } from "@vercel/analytics";
 
 type Errors = {
   name?: string;
@@ -9,7 +9,15 @@ type Errors = {
   resume?: string;
 };
 
-export default function CareersForm() {
+type Props = {
+  /** Role titles to choose from; empty choice means a general application */
+  roles?: string[];
+  /** Preselected role title, e.g. on a role page */
+  role?: string;
+};
+
+export default function CareersForm({ roles = [], role: initialRole = "" }: Props) {
+  const [role, setRole] = useState(initialRole);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [resume, setResume] = useState<File | null>(null);
@@ -51,6 +59,7 @@ export default function CareersForm() {
     formData.append("name", name.trim());
     formData.append("email", email.trim());
     formData.append("company_website", website);
+    if (role) formData.append("role", role);
     if (resume) {
       formData.append("resume", resume);
     }
@@ -70,6 +79,7 @@ export default function CareersForm() {
       }
 
       setStatus("sent");
+      track("Application sent", { role: role || "General" });
     } catch (err) {
       setStatus("error");
       setServerError(
@@ -109,6 +119,27 @@ export default function CareersForm() {
             onChange={(e) => setWebsite(e.target.value)}
           />
         </div>
+
+        {roles.length > 0 && (
+          <div className="md:col-span-12">
+            <label htmlFor="careers-role" className="eyebrow block text-mid">
+              Role
+            </label>
+            <select
+              id="careers-role"
+              value={role}
+              onChange={(e) => setRole(e.target.value)}
+              className="mt-3 w-full cursor-pointer border-b border-line bg-transparent pb-3 text-lg text-dark outline-none transition-colors duration-300 focus:border-accent"
+            >
+              <option value="">General application</option>
+              {roles.map((r) => (
+                <option key={r} value={r}>
+                  {r}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <div className="md:col-span-6">
           <label htmlFor="careers-name" className="eyebrow block text-mid">

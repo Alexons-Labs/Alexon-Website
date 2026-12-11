@@ -3,31 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { SearchItem } from "@/lib/searchIndex";
+import { norm, score } from "@/lib/searchScore";
 
 /** Other components open the dialog by dispatching this event. */
 export const OPEN_SEARCH = "alexons:search";
-export const openSearch = () => window.dispatchEvent(new Event(OPEN_SEARCH));
-
-const norm = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ");
-
-/** Every word typed must appear; title hits rank above hint and term hits. */
-function score(item: SearchItem, words: string[]) {
-  const title = norm(item.title);
-  const rest = norm(`${item.hint} ${item.terms ?? ""} ${item.kind}`);
-  let total = 0;
-  for (const w of words) {
-    if (title.startsWith(w)) total += 6;
-    else if (title.includes(` ${w}`)) total += 4;
-    else if (title.includes(w)) total += 3;
-    else if (rest.includes(w)) total += 1;
-    else return 0;
-  }
-  return total;
-}
+export const openSearch = (query?: string) =>
+  window.dispatchEvent(new CustomEvent(OPEN_SEARCH, { detail: { query } }));
 
 /**
  * Site search on Ctrl/⌘ + K (or "/"), and from the search button in the nav.
@@ -60,7 +41,9 @@ export default function SearchDialog({ items }: { items: SearchItem[] }) {
 
   // open / close
   useEffect(() => {
-    const show = () => {
+    const show = (e?: Event) => {
+      const q = (e as CustomEvent<{ query?: string }> | undefined)?.detail?.query;
+      if (typeof q === "string") setQuery(q);
       returnTo.current = document.activeElement as HTMLElement | null;
       setOpen(true);
     };

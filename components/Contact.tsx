@@ -2,16 +2,20 @@
 
 import { useState } from "react";
 import VoiceOrb from "./VoiceOrb";
+import CopyButton from "./CopyButton";
 import ProjectForm, { type FormStatus } from "./ProjectForm";
 import { EMAIL, EMAIL_SECONDARY, PHONE, PHONE_DISPLAY, SOCIALS } from "@/lib/nav";
 
 export default function Contact({
   headingLevel = "h2",
   orb = false,
+  service,
 }: {
   headingLevel?: "h1" | "h2";
   /** Show the listening orb beside the form (the Contact page). */
   orb?: boolean;
+  /** Preselect a service in the form, e.g. on that service page. */
+  service?: string;
 }) {
   const Heading = headingLevel;
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -38,12 +42,18 @@ export default function Contact({
               </a>
             </div>
             <div className="space-y-2">
-              <a href={`mailto:${EMAIL}`} className="link-sweep display block break-all text-base normal-case sm:break-normal sm:text-xl">
-                {EMAIL}
-              </a>
-              <a href={`mailto:${EMAIL_SECONDARY}`} className="link-sweep display block break-all text-base normal-case sm:break-normal sm:text-xl">
-                {EMAIL_SECONDARY}
-              </a>
+              <div className="flex items-center gap-3">
+                <a href={`mailto:${EMAIL}`} className="link-sweep display min-w-0 break-all text-base normal-case sm:break-normal sm:text-xl">
+                  {EMAIL}
+                </a>
+                <CopyButton value={EMAIL} />
+              </div>
+              <div className="flex items-center gap-3">
+                <a href={`mailto:${EMAIL_SECONDARY}`} className="link-sweep display min-w-0 break-all text-base normal-case sm:break-normal sm:text-xl">
+                  {EMAIL_SECONDARY}
+                </a>
+                <CopyButton value={EMAIL_SECONDARY} />
+              </div>
             </div>
             <ul className="pt-4 flex flex-wrap gap-x-8 gap-y-3">
               {SOCIALS.map((s) => (
@@ -72,7 +82,7 @@ export default function Contact({
           className="reveal lg:col-span-6 lg:col-start-7"
           style={{ "--reveal-delay": "160ms" } as React.CSSProperties}
         >
-          <ProjectForm onStatus={setStatus} />
+          <ProjectForm onStatus={setStatus} service={service} />
         </div>
       </div>
     </section>

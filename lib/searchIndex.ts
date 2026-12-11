@@ -1,9 +1,10 @@
 import { PROJECTS, projectHref } from "@/lib/projects";
 import { SERVICES, serviceHref } from "@/lib/services";
 import { POSTS, postHref } from "@/lib/insights";
+import { ROLES, roleHref } from "@/lib/careers";
 
 export type SearchItem = {
-  kind: "Page" | "Service" | "Project" | "Insight";
+  kind: "Page" | "Service" | "Project" | "Insight" | "Role";
   title: string;
   href: string;
   /** One line shown under the title */
@@ -51,6 +52,13 @@ export function buildSearchIndex(): SearchItem[] {
       href: postHref(p),
       hint: p.tag,
       terms: p.excerpt,
+    })),
+    ...ROLES.map<SearchItem>((r) => ({
+      kind: "Role",
+      title: r.title,
+      href: roleHref(r),
+      hint: r.tag,
+      terms: `job career hiring apply ${r.body}`,
     })),
   ];
 }

@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return {
     title: p.title,
     description: p.excerpt,
-    alternates: { canonical: postHref(p) },
+    alternates: { canonical: postHref(p), types: { "application/rss+xml": [{ url: "/insights/rss.xml", title: "Alexons Insights" }] } },
     openGraph: {
       type: "article",
       title: p.title,

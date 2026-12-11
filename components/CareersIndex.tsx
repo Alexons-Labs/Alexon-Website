@@ -1,6 +1,7 @@
+import Link from "next/link";
 import CareersForm from "./CareersForm";
 import { EMAIL } from "@/lib/nav";
-import { ROLES } from "@/lib/careers";
+import { ROLES, roleHref } from "@/lib/careers";
 import Constellation from "./Constellation";
 
 const PILLARS = [
@@ -53,7 +54,7 @@ export default function CareersIndex() {
         <div className="shell">
           <div className="flex flex-wrap items-baseline justify-between gap-6">
             <p className="eyebrow reveal text-mid">Open Roles</p>
-            <p className="eyebrow reveal text-mid">Apply below or by email</p>
+            <p className="eyebrow reveal text-mid">Open a role, or apply below</p>
           </div>
 
           <ul className="mt-14 md:mt-20">
@@ -63,10 +64,9 @@ export default function CareersIndex() {
                 className="reveal"
                 style={{ "--reveal-delay": `${i * 90}ms` } as React.CSSProperties}
               >
-                <a
-                  href={`mailto:${EMAIL}?subject=${encodeURIComponent(
-                    `Application — ${role.title}`,
-                  )}`}
+                <Link
+                  href={roleHref(role)}
+                  data-cursor="View"
                   className="group relative block border-t border-line py-10 md:py-12"
                 >
                   <div className="grid items-baseline gap-x-10 gap-y-4 md:grid-cols-12">
@@ -84,15 +84,15 @@ export default function CareersIndex() {
                     </div>
 
                     <span className="eyebrow flex items-center gap-2 md:col-span-1 md:justify-self-end">
-                      Apply <span className="arrow arrow-ne">&#8599;</span>
+                      View <span className="arrow arrow-x" aria-hidden>&#8594;</span>
                     </span>
                   </div>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
 
-          <CareersForm />
+          <CareersForm roles={ROLES.map((r) => r.title)} />
 
           <div className="rule" />
 

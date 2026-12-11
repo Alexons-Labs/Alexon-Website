@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadScene } from "@/lib/whenNear";
 
 /**
  * The footer's 3D mark. Mounted only when the footer comes near the viewport,
@@ -21,7 +22,7 @@ export default function Logo3D() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         near.disconnect();
-        import("@/lib/three/logo3d")
+        loadScene(() => import("@/lib/three/logo3d"))
           .then(({ mountLogo3D }) => {
             if (cancelled) return;
             try {

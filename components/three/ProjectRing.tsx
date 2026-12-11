@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { whenNear } from "@/lib/whenNear";
+import { whenNear, loadScene } from "@/lib/whenNear";
 import type { RingItem } from "@/lib/three/projectRing";
 import { tick } from "@/lib/sound";
 import { scramble } from "@/components/Scramble";
@@ -50,7 +50,7 @@ export default function ProjectRing({ items }: { items: (RingItem & { href: stri
     const near = whenNear(canvas);
 
     near.ready
-      .then(() => import("@/lib/three/projectRing"))
+      .then(() => loadScene(() => import("@/lib/three/projectRing")))
       .then(({ mountProjectRing }) => {
         if (cancelled) return;
         try {

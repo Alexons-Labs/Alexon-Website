@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { loadScene } from "@/lib/whenNear";
 
 /** The 404 particle scene behind the not-found page (see lib/three/lost404.ts). */
 export default function Lost404() {
@@ -15,7 +16,7 @@ export default function Lost404() {
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // the digits are drawn in the display font, so wait for it
     (document.fonts?.ready ?? Promise.resolve())
-      .then(() => import("@/lib/three/lost404"))
+      .then(() => loadScene(() => import("@/lib/three/lost404")))
       .then(({ mountLost404 }) => {
         if (cancelled) return;
         try {

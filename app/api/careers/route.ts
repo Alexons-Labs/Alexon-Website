@@ -16,6 +16,7 @@ export async function POST(request: Request) {
     const name = (formData.get("name") as string)?.trim() ?? "";
     const email = (formData.get("email") as string)?.trim() ?? "";
     const resume = formData.get("resume") as File | null;
+    const role = ((formData.get("role") as string | null) ?? "").trim().slice(0, 80);
 
     if (!name || !email) {
       return NextResponse.json(
@@ -58,6 +59,7 @@ export async function POST(request: Request) {
     console.info("[alexons/careers]", {
       name,
       email,
+      role: role || "General",
       resumeName: resume.name,
       resumeSize: `${(resume.size / 1024).toFixed(1)} KB`,
       receivedAt: new Date().toISOString(),
@@ -88,8 +90,8 @@ export async function POST(request: Request) {
           from,
           to,
           replyTo: email,
-          subject: `Job Application / Resume from ${name}`,
-          text: `Name: ${name}\nEmail: ${email}\n\nAttached resume: ${resume.name}`,
+          subject: role ? `Application: ${role} from ${name}` : `Job Application / Resume from ${name}`,
+          text: `Name: ${name}\nEmail: ${email}\nRole: ${role || "General application"}\n\nAttached resume: ${resume.name}`,
           attachments: [
             {
               filename: resume.name,
