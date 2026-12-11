@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { createMoon } from "./moon";
 import { Sky } from "three/examples/jsm/objects/Sky.js";
 import { Water } from "three/examples/jsm/objects/Water.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -292,6 +293,18 @@ export function mountWorld(
   moon.scale.setScalar(150);
   moon.visible = false;
   scene.add(moon);
+
+  // The realistic moon (see moon.ts): parts 1 to 5 by default; ?moon= picks
+  // others for a preview, and ?moon=0 brings back the old halo moon.
+  const moonParts = new Set(
+    (new URLSearchParams(window.location.search).get("moon") ?? "1,2,3,4,5")
+      .split(",")
+      .map(Number)
+      .filter((n) => n >= 1 && n <= 6),
+  );
+  const real = moonParts.size > 0 ? createMoon(scene, moonParts) : null;
+  const dayMoonDir = new THREE.Vector3();
+  let moonDir = sunDir;
 
   // ---- Mountains ----------------------------------------------------------------
   const height = (x: number, z: number) => {
@@ -729,7 +742,32 @@ export function mountWorld(
     starMat.uniforms.uA.value = L.stars;
     stars.visible = L.stars > 0.01;
     moon.material.opacity = L.moon;
-    moon.visible = L.moon > 0.01;
+    moon.visible = L.moon > 0.01 && !moonParts.has(3);
+
+    if (real) {
+      moonDir = sunDir;
+      let opacity = L.moon;
+      let daylight = false;
+      let elev = L.elev;
+      // 6: a pale moon in the dusk and dawn sky, up and away from the sun
+      if (moonParts.has(6) && L.moon < 0.5 && L.disc > 0 && L.elev < 12) {
+        elev = 15;
+        dayMoonDir.setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - elev), THREE.MathUtils.degToRad(L.az + 42));
+        moonDir = dayMoonDir;
+        opacity = 1;
+        daylight = true;
+      }
+      real.setLook(opacity, elev, daylight);
+      // 4: moonlight on the river, a brighter, wider glitter path
+      if (moonParts.has(4) && L.moon > 0.01) {
+        // phones have no bloom or grade to tame it, so they keep the night blue
+        if (small) wu.sunColor.value.setHex(L.waterSun).multiplyScalar(1 + 0.6 * L.moon);
+        else wu.sunColor.value.setRGB(0.78, 0.82, 0.95).multiplyScalar(1 + 0.6 * L.moon);
+        wu.distortionScale.value = 1.6 + (small ? 0.3 : 0.6) * L.moon;
+      } else {
+        wu.distortionScale.value = 1.6;
+      }
+    }
   };
   let hour = currentHour();
   applyLook(lookAt(hour));
@@ -838,6 +876,7 @@ export function mountWorld(
     starMat.uniforms.uTime.value = t;
     stars.position.copy(camera.position);
     moon.position.copy(camera.position).addScaledVector(sunDir, 1900);
+    real?.update(camera, moonDir, t);
     for (const o of orbs) {
       o.group.position.y = o.anchor.y + Math.sin(t * 0.8 + o.phase) * 0.35;
       o.ring.rotation.set(Math.PI / 2 + Math.sin(t * 0.4 + o.phase) * 0.45, t * 0.25 + o.phase, 0);
