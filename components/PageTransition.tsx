@@ -50,6 +50,8 @@ export default function PageTransition() {
 
       const anchor = (e.target as Element | null)?.closest?.("a");
       if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+      // project images grow into their page instead (MorphTransition)
+      if (anchor.hasAttribute("data-morph") && anchor.querySelector("img")) return;
 
       const url = new URL(anchor.href, window.location.href);
       if (url.origin !== window.location.origin) return;
@@ -60,7 +62,7 @@ export default function PageTransition() {
       }
 
       e.preventDefault();
-      setLabel(LABELS[url.pathname] ?? "Alexons");
+      setLabel(LABELS[url.pathname] ?? LABELS[`/${url.pathname.split("/")[1]}`] ?? "Alexons");
       set("covering");
       later(() => {
         set("covered");

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { whenNear } from "@/lib/whenNear";
 import { ROLES } from "@/lib/careers";
 import { scrollToY } from "./SmoothScroll";
 import type { ConstellationHandle, ConstellationNode } from "@/lib/three/constellation";
@@ -43,8 +44,10 @@ export default function Constellation() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     let cancelled = false;
+    const near = whenNear(canvas);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    import("@/lib/three/constellation")
+    near.ready
+      .then(() => import("@/lib/three/constellation"))
       .then(({ mountConstellation }) => {
         if (cancelled) return;
         try {
@@ -69,6 +72,7 @@ export default function Constellation() {
       .catch(() => setMode("static"));
     return () => {
       cancelled = true;
+      near.stop();
       handleRef.current?.dispose();
       handleRef.current = null;
     };

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { PROJECTS } from "@/lib/projects";
+import { PROJECTS, projectHref } from "@/lib/projects";
 import ImageRipple from "./ImageRipple";
 
 type ProjectType = "all" | "client" | "internal";
@@ -98,7 +98,11 @@ export default function WorkIndex() {
                     </span>
                   </div>
 
-                  <h2 className="display mt-4 text-3xl md:text-4xl">{item.title}</h2>
+                  <h2 className="display mt-4 text-3xl md:text-4xl">
+                    <Link href={projectHref(item)} className="transition-colors duration-300 hover:text-accent">
+                      {item.title}
+                    </Link>
+                  </h2>
                   <p className="mt-5 leading-relaxed text-dark">{item.summary}</p>
 
                   {/* Highlights */}
@@ -128,12 +132,16 @@ export default function WorkIndex() {
 
                   {/* Action Buttons */}
                   <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <Link href={projectHref(item)} className="btn btn-solid group text-xs">
+                      Case study
+                      <span className="arrow arrow-x">&#8594;</span>
+                    </Link>
                     {item.url && (
                       <a
                         href={item.url}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn btn-solid group text-xs"
+                        className="btn btn-ghost group text-xs"
                       >
                         Visit Website
                         <span className="arrow arrow-ne">&#8599;</span>
@@ -167,7 +175,12 @@ export default function WorkIndex() {
 
                 {/* Right Device / Browser Preview Mockup */}
                 <div className="lg:col-span-6" data-skew>
-                  <div data-cursor={item.videoUrl ? "Play" : undefined} className="group relative overflow-hidden rounded-xl border border-line bg-off transition-all duration-500 hover:border-ink shadow-sm hover:shadow-md">
+                  <Link
+                    href={projectHref(item)}
+                    data-morph
+                    data-cursor="View"
+                    aria-label={`${item.title} case study`}
+                    className="group relative block overflow-hidden rounded-xl border border-line bg-off transition-all duration-500 hover:border-ink shadow-sm hover:shadow-md">
                     {/* Browser Chrome Header */}
                     <div className="flex items-center justify-between border-b border-line bg-paper/80 px-4 py-2.5 backdrop-blur-sm">
                       <div className="flex items-center gap-1.5">
@@ -184,7 +197,7 @@ export default function WorkIndex() {
                     </div>
 
                     {/* Image Container with Optional Click to Action */}
-                    <div data-ripple className="relative aspect-[16/9] w-full overflow-hidden bg-off">
+                    <div data-ripple data-morph-box className="relative aspect-[16/9] w-full overflow-hidden bg-off">
                       <Image
                         src={item.image}
                         alt={item.alt}
@@ -193,22 +206,8 @@ export default function WorkIndex() {
                         sizes="(max-width: 1024px) 100vw, 50vw"
                       />
 
-                      {item.videoUrl && (
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setActiveVideo({ src: item.videoUrl!, title: item.title })
-                          }
-                          aria-label={`Play walkthrough for ${item.title}`}
-                          className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300"
-                        >
-                          <span className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-paper/90 text-ink shadow-lg backdrop-blur-sm transition-transform duration-300 hover:scale-110">
-                            <span className="ml-1 text-base sm:text-lg">&#9654;</span>
-                          </span>
-                        </button>
-                      )}
                     </div>
-                  </div>
+                  </Link>
                 </div>
               </div>
             </li>

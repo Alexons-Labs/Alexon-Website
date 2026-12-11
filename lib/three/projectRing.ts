@@ -278,8 +278,43 @@ export function mountProjectRing(
   document.addEventListener("visibilitychange", onVisibility);
   play();
 
+  // Where a card sits on the page, for growing it into its project page.
+  const corner = new THREE.Vector3();
+  const screenRect = (obj: THREE.Object3D) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+    const b = mesh.geometry.boundingBox!;
+    const r = canvas.getBoundingClientRect();
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const x of [b.min.x, b.max.x])
+      for (const y of [b.min.y, b.max.y])
+        for (const z of [b.min.z, b.max.z]) {
+          corner.set(x, y, z).applyMatrix4(mesh.matrixWorld).project(camera);
+          const sx = r.left + (corner.x * 0.5 + 0.5) * r.width;
+          const sy = r.top + (-corner.y * 0.5 + 0.5) * r.height;
+          x0 = Math.min(x0, sx);
+          x1 = Math.max(x1, sx);
+          y0 = Math.min(y0, sy);
+          y1 = Math.max(y1, sy);
+        }
+    return { left: x0, top: y0, width: x1 - x0, height: y1 - y0 };
+  };
+
   return {
     hovered: () => hovered,
+    /** The hovered card's rectangle on the page, or null. */
+    hoveredRect: () => (hoveredCard ? screenRect(hoveredCard) : null),
+    /** The card under a page point (a click or a tap) and its rectangle. */
+    pickAt: (clientX: number, clientY: number) => {
+      const r = canvas.getBoundingClientRect();
+      const ndc = new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(cards, false)[0];
+      return hit ? { index: hit.object.userData.index as number, rect: screenRect(hit.object) } : null;
+    },
     /** true when the last press moved the dial (so it was a drag, not a click) */
     wasDrag: () => dragDist > 6,
     destroy: () => {

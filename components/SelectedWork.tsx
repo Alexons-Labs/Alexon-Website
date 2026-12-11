@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FEATURED, PROJECTS } from "@/lib/projects";
+import { FEATURED, PROJECTS, projectHref } from "@/lib/projects";
 import ProjectRing from "./three/ProjectRing";
 
 const RING_ITEMS = PROJECTS.map((p) => ({
   title: p.title,
-  href: "/work",
+  href: projectHref(p),
   image: `/_next/image?url=${encodeURIComponent(p.image)}&w=1080&q=75`,
 }));
 
@@ -37,8 +37,8 @@ export default function SelectedWork() {
               className="reveal"
               style={{ "--reveal-delay": `${i * 110}ms` } as React.CSSProperties}
             >
-              <Link href="/work" data-cursor="View" className="group block">
-                <div className="reveal-mask relative aspect-[16/10] overflow-hidden rounded-[1.25rem] border border-line bg-off">
+              <Link href={projectHref(p)} data-morph data-cursor="View" className="group block">
+                <div data-morph-box className="reveal-mask relative aspect-[16/10] overflow-hidden rounded-[1.25rem] border border-line bg-off">
                   <Image
                     src={p.image}
                     alt={p.alt}

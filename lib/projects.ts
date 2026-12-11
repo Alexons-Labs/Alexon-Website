@@ -4,6 +4,8 @@
  */
 export interface CaseStudy {
   n: string;
+  /** URL segment of the case-study page, /work/<slug>. */
+  slug: string;
   type: "client" | "internal";
   title: string;
   category: string;
@@ -23,6 +25,7 @@ export interface CaseStudy {
 export const PROJECTS: CaseStudy[] = [
   {
     n: "01",
+    slug: "foodhub-cakes",
     type: "client",
     title: "FoodHub Cakes",
     tagline: "An online cake shop with a visual menu and a quick mobile checkout.",
@@ -43,6 +46,7 @@ export const PROJECTS: CaseStudy[] = [
   },
   {
     n: "02",
+    slug: "aurelia-villas",
     type: "client",
     title: "Aurelia Villas",
     tagline: "A luxury villa booking site presenting several estates in one place.",
@@ -63,6 +67,7 @@ export const PROJECTS: CaseStudy[] = [
   },
   {
     n: "03",
+    slug: "bs-smart-solution",
     type: "client",
     title: "BS Smart Solution",
     category: "Business / Technology",
@@ -81,6 +86,7 @@ export const PROJECTS: CaseStudy[] = [
   },
   {
     n: "04",
+    slug: "edushield",
     type: "internal",
     title: "EduShield",
     tagline: "A secure learning platform with AI-assisted student support.",
@@ -101,6 +107,7 @@ export const PROJECTS: CaseStudy[] = [
   },
   {
     n: "05",
+    slug: "resource-hub",
     type: "internal",
     title: "Resource Hub",
     category: "Productivity / Developer Tools",
@@ -119,6 +126,7 @@ export const PROJECTS: CaseStudy[] = [
   },
   {
     n: "06",
+    slug: "ai-sale",
     type: "internal",
     title: "AI Sale",
     category: "AI / Sales Automation",
@@ -141,3 +149,10 @@ export const PROJECTS: CaseStudy[] = [
 export const FEATURED = ["FoodHub Cakes", "Aurelia Villas", "EduShield"]
   .map((title) => PROJECTS.find((p) => p.title === title))
   .filter((p): p is CaseStudy => Boolean(p));
+
+export const projectHref = (p: CaseStudy) => `/work/${p.slug}`;
+
+export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);
+
+/** The project after this one, wrapping round to the first. */
+export const nextProject = (p: CaseStudy) => PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];

@@ -92,7 +92,7 @@ export default function Nav() {
           </Link>
 
           <nav className="hidden items-center gap-10 lg:flex" aria-label="Primary">
-            {NAV_LINKS.slice(0, 4).map((link) => (
+            {NAV_LINKS.slice(0, 5).map((link) => (
               <Link key={link.href} href={link.href} className="eyebrow link-sweep">
                 {link.label}
               </Link>

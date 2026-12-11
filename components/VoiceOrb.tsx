@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { whenNear } from "@/lib/whenNear";
 import type { OrbHandle } from "@/lib/three/voiceOrb";
 
 type Status = "idle" | "sending" | "sent" | "error";
@@ -30,8 +31,10 @@ export default function VoiceOrb({ formId, status }: { formId: string; status: S
     const canvas = canvasRef.current;
     if (!canvas) return;
     let cancelled = false;
+    const near = whenNear(canvas);
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    import("@/lib/three/voiceOrb")
+    near.ready
+      .then(() => import("@/lib/three/voiceOrb"))
       .then(({ mountVoiceOrb }) => {
         if (cancelled) return;
         try {
@@ -44,6 +47,7 @@ export default function VoiceOrb({ formId, status }: { formId: string; status: S
       .catch(() => {});
     return () => {
       cancelled = true;
+      near.stop();
       orbRef.current?.dispose();
       orbRef.current = null;
     };

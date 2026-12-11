@@ -7,6 +7,7 @@ import Preloader from "@/components/Preloader";
 import RevealProvider from "@/components/RevealProvider";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageTransition from "@/components/PageTransition";
+import MorphTransition from "@/components/MorphTransition";
 import Cursor from "@/components/Cursor";
 import TiltProvider from "@/components/TiltProvider";
 import InkCursor from "@/components/InkCursor";
@@ -184,6 +185,7 @@ export default function RootLayout({
         <RevealProvider />
         <SmoothScroll />
         <PageTransition />
+        <MorphTransition />
         <Cursor />
         <TiltProvider />
         <InkCursor />

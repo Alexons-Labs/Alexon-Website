@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { PROJECTS, projectHref } from "@/lib/projects";
+import { POSTS, postHref } from "@/lib/insights";
 
 const ROUTES = [
   "",
@@ -9,6 +11,9 @@ const ROUTES = [
   "/contact",
   "/terms-and-conditions",
   "/privacy-policy",
+  "/insights",
+  ...PROJECTS.map(projectHref),
+  ...POSTS.map(postHref),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

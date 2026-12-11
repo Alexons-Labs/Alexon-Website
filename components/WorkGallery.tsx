@@ -1,14 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { PROJECTS } from "@/lib/projects";
-import { scrollToY } from "./SmoothScroll";
+import { whenNear } from "@/lib/whenNear";
+import { PROJECTS, projectHref } from "@/lib/projects";
+import { morphTo } from "./MorphTransition";
 
 /**
  * Opening the Work page: a pinned corridor where scrolling flies past every
  * project (see lib/three/workGallery.ts). The caption follows the screen in
- * front; clicking a screen jumps to that project's full entry in the index
- * below.
+ * front; clicking a screen grows it into that project's page.
  *
  * It is a visual preface to the index, which carries the same projects as
  * real content, so the whole section is hidden from assistive technology.
@@ -41,6 +41,7 @@ export default function WorkGallery() {
 
     let handle: { setProgress: (p: number) => void; dispose: () => void } | undefined;
     let cancelled = false;
+    const near = whenNear(section);
     let frame = 0;
 
     const update = () => {
@@ -54,12 +55,18 @@ export default function WorkGallery() {
       if (!frame) frame = requestAnimationFrame(update);
     };
 
-    const open = (i: number) => {
-      const el = document.getElementById(`project-${PROJECTS[i].n}`);
-      if (el) scrollToY(el.getBoundingClientRect().top + window.scrollY - 90);
+    const open = (i: number, from: { left: number; top: number; width: number; height: number }) => {
+      const p = PROJECTS[i];
+      morphTo({
+        href: projectHref(p),
+        src: `/_next/image?url=${encodeURIComponent(p.image)}&w=1080&q=72`,
+        from,
+        radius: 0,
+      });
     };
 
-    import("@/lib/three/workGallery")
+    near.ready
+      .then(() => import("@/lib/three/workGallery"))
       .then(({ mountWorkGallery }) => {
         if (cancelled) return;
         try {
@@ -81,6 +88,7 @@ export default function WorkGallery() {
     window.addEventListener("resize", schedule);
     return () => {
       cancelled = true;
+      near.stop();
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
@@ -126,7 +134,7 @@ export default function WorkGallery() {
               </div>
             ))}
           </div>
-          <p className="eyebrow mt-8 hidden text-paper/40 md:block">Scroll to fly · Click a screen to open it</p>
+          <p className="eyebrow mt-8 hidden text-paper/40 md:block">Scroll to fly · Click a screen to open the project</p>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 h-[2px] bg-white/10">

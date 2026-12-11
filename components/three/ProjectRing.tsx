@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { whenNear } from "@/lib/whenNear";
 import type { RingItem } from "@/lib/three/projectRing";
 import { tick } from "@/lib/sound";
 import { scramble } from "@/components/Scramble";
+import { morphTo } from "@/components/MorphTransition";
 
 /**
  * The 3D gallery is a desktop flourish: it only mounts for a precise pointer,
@@ -13,7 +14,6 @@ import { scramble } from "@/components/Scramble";
  */
 export default function ProjectRing({ items }: { items: (RingItem & { href: string })[] }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const router = useRouter();
   const [enabled, setEnabled] = useState(false);
   const [ready, setReady] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
@@ -21,6 +21,8 @@ export default function ProjectRing({ items }: { items: (RingItem & { href: stri
   const [front, setFront] = useState(0);
   const labelRef = useRef<HTMLSpanElement | null>(null);
   const wasDragRef = useRef<() => boolean>(() => false);
+  type Pick = { index: number; rect: { left: number; top: number; width: number; height: number } } | null;
+  const pickRef = useRef<(x: number, y: number) => Pick>(() => null);
 
   // Each new project at the front: a tick, and its name decodes into place.
   // The label's text is set here, not rendered by React, because the
@@ -45,8 +47,10 @@ export default function ProjectRing({ items }: { items: (RingItem & { href: stri
     if (!canvas) return;
     let destroy: (() => void) | undefined;
     let cancelled = false;
+    const near = whenNear(canvas);
 
-    import("@/lib/three/projectRing")
+    near.ready
+      .then(() => import("@/lib/three/projectRing"))
       .then(({ mountProjectRing }) => {
         if (cancelled) return;
         try {
@@ -63,6 +67,7 @@ export default function ProjectRing({ items }: { items: (RingItem & { href: stri
           });
           destroy = ring.destroy;
           wasDragRef.current = ring.wasDrag;
+          pickRef.current = ring.pickAt;
         } catch {
           setEnabled(false);
         }
@@ -71,6 +76,7 @@ export default function ProjectRing({ items }: { items: (RingItem & { href: stri
 
     return () => {
       cancelled = true;
+      near.stop();
       destroy?.();
     };
   }, [enabled, items]);
@@ -83,10 +89,13 @@ export default function ProjectRing({ items }: { items: (RingItem & { href: stri
         ref={canvasRef}
         aria-hidden
         data-cursor={hovered !== null ? "View" : undefined}
-        onClick={() => {
+        onClick={(e) => {
           if (wasDragRef.current()) return;
-          const i = hoveredRef.current;
-          if (i !== null) router.push(items[i].href);
+          // what is under the click or tap (touch has no hover)
+          const hit = pickRef.current(e.clientX, e.clientY);
+          if (!hit) return;
+          const item = items[hit.index];
+          morphTo({ href: item.href, src: item.image, from: hit.rect, radius: 10 });
         }}
         className={`block h-[30rem] w-full cursor-grab touch-pan-y transition-opacity duration-1000 active:cursor-grabbing ${ready ? "opacity-100" : "opacity-0"}`}
       />

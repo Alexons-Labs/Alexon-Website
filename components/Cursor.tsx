@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * A magenta "View" bubble that trails the pointer over anything marked
@@ -12,6 +13,11 @@ export default function Cursor() {
   const ref = useRef<HTMLDivElement | null>(null);
   const [label, setLabel] = useState<string | null>(null);
   const [enabled, setEnabled] = useState(false);
+  const pathname = usePathname();
+
+  // A click that changes the page leaves the pointer still: drop the old
+  // label so "View" does not hover over the new page until the mouse moves.
+  useEffect(() => setLabel(null), [pathname]);
 
   useEffect(() => {
     const fine = window.matchMedia("(pointer: fine)").matches;

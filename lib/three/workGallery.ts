@@ -7,7 +7,7 @@ import * as THREE from "three";
  * - Hovering a screen sends a ripple out from the pointer, with the colour
  *   channels parting a little in its wave.
  * - Scrolling fast bends the screens like paper; they settle when it stops.
- * - Clicking a screen calls `onOpen(index)`.
+ * - Clicking a screen calls `onOpen(index, rect)` with where it sits on the page.
  *
  * Screens fade in out of the dark ahead and fade out as the camera passes.
  */
@@ -30,7 +30,7 @@ export function mountWorkGallery(
   }: {
     items: Item[];
     onFocus?: (i: number) => void;
-    onOpen?: (i: number) => void;
+    onOpen?: (i: number, rect: { left: number; top: number; width: number; height: number }) => void;
     onReady?: () => void;
   },
 ): GalleryHandle {
@@ -178,8 +178,32 @@ export function mountWorkGallery(
     ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
   };
   const onLeave = () => ndc.set(9, 9);
-  const onClick = () => {
-    if (hovered) onOpen?.(hovered.mesh.userData.index as number);
+  const corner = new THREE.Vector3();
+  const onClick = (e: MouseEvent) => {
+    // what is under the click or tap (touch has no hover)
+    const cr = canvas.getBoundingClientRect();
+    ndc.set(((e.clientX - cr.left) / cr.width) * 2 - 1, -((e.clientY - cr.top) / cr.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(screens.map((s) => s.mesh).filter((m) => m.visible))[0];
+    const picked = hit ? screens.find((s) => s.mesh === hit.object) : undefined;
+    if (!picked) return;
+    hovered = picked;
+    // the screen's rectangle on the page, from its four corners
+    const r = canvas.getBoundingClientRect();
+    let x0 = Infinity;
+    let y0 = Infinity;
+    let x1 = -Infinity;
+    let y1 = -Infinity;
+    for (const [x, y] of [[-W / 2, -H / 2], [W / 2, -H / 2], [-W / 2, H / 2], [W / 2, H / 2]]) {
+      corner.set(x, y, 0).applyMatrix4(hovered.mesh.matrixWorld).project(camera);
+      const sx = r.left + (corner.x * 0.5 + 0.5) * r.width;
+      const sy = r.top + (-corner.y * 0.5 + 0.5) * r.height;
+      x0 = Math.min(x0, sx);
+      x1 = Math.max(x1, sx);
+      y0 = Math.min(y0, sy);
+      y1 = Math.max(y1, sy);
+    }
+    onOpen?.(hovered.mesh.userData.index as number, { left: x0, top: y0, width: x1 - x0, height: y1 - y0 });
   };
 
   const resize = () => {

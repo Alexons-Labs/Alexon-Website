@@ -468,6 +468,48 @@
     display: none;
   }
 
+  /* First screen reveals on paint, not on hydration. A page's opening block
+     (`main > :first-child`) is on screen from the start, so waiting for the
+     JS observer only delays its text on a slow phone, and with it the LCP.
+     A CSS animation with fill `both` plays the same rise as soon as the HTML
+     paints; when the observer later adds `.is-visible` the end state matches. */
+  html.js main > :first-child .reveal {
+    animation: fade-up 0.9s var(--ease-out-quint) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js main > :first-child .reveal-line > span {
+    animation: line-rise 1s var(--ease-out-quint) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  html.js main > :first-child .reveal-mask {
+    animation: mask-up 1.2s var(--ease-out-quint) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+
+  html[data-intro="playing"] main > :first-child :is(.reveal, .reveal-line > span, .reveal-mask) {
+    animation-delay: calc(1.5s + var(--reveal-delay, 0ms));
+  }
+
+  @keyframes line-rise {
+    from {
+      transform: translateY(105%);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes mask-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
   /* Hero copy waits for the mark to finish drawing on a first visit only. */
   html[data-intro="playing"] .intro-stagger > * {
     opacity: 0;
@@ -493,6 +535,10 @@
 
     html.js .reveal-mask {
       clip-path: none;
+    }
+
+    html.js main > :first-child :is(.reveal, .reveal-line > span, .reveal-mask) {
+      animation: none;
     }
 
     html[data-intro] .intro-stagger > * {

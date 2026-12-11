@@ -20,7 +20,8 @@ const CHAIN: Record<string, Stop> = {
   "/work": { href: "/solutions", label: "Solutions", image: "/images/solutions.jpg" },
   "/solutions": { href: "/about", label: "About Us", image: "/images/about.jpg" },
   "/about": { href: "/careers", label: "Careers", image: "/images/careers.jpg" },
-  "/careers": { href: "/contact", label: "Contact" },
+  "/careers": { href: "/insights", label: "Insights", image: "/images/work_horizon.jpg" },
+  "/insights": { href: "/contact", label: "Contact" },
   "/contact": { href: "/", label: "Home" },
 };
 
